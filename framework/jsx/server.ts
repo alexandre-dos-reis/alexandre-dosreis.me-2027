@@ -46,13 +46,21 @@ export function renderWebComponent(tag: string, C: Component, props: Record<stri
   return `<${tag}${propsToAttributes(props)}>${toHTML(C(own))}</${tag}>`;
 }
 
+let headTags = "";
+/** HTML appended to the <head> of every page (the client CSS/JS: set by framework/nitro.ts). */
+export const setHeadTags = (html: string) => {
+  headTags = html;
+};
+const withHeadTags = (page: string) =>
+  page.includes("</head>") ? page.replace("</head>", headTags + "</head>") : page.replace(/^<html[^>]*>/, (m) => `${m}<head>${headTags}</head>`);
+
 // A route can return JSX directly (`defineHandler(() => <Layout>…</Layout>)`): h3 sends any object
 // marked with this symbol as a response, using its `body` and `headers`.
 Object.defineProperties(El.prototype, {
   [Symbol.for("h3.HTTPResponse")]: { value: true },
   body: {
     get(this: El) {
-      return (this.tag === "html" ? "<!doctype html>" : "") + toHTML(this);
+      return this.tag === "html" ? "<!doctype html>" + withHeadTags(toHTML(this)) : toHTML(this);
     },
   },
   headers: {
