@@ -1,3 +1,5 @@
+import { MonoRuntime } from "./MonoRuntime.tsx";
+
 export function Layout(props: { children?: JSX.Element | JSX.Element[] }) {
   return (
     <>
@@ -6,6 +8,7 @@ export function Layout(props: { children?: JSX.Element | JSX.Element[] }) {
         <a href="/">Accueil</a> | <a href="/about">About</a>
       </nav>
       <main>{props.children}</main>
+      <MonoRuntime />
     </>
   );
 }

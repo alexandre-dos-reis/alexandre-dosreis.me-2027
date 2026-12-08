@@ -1,6 +1,6 @@
 console.log("Hello depuis le client 👋");
 
-// Client-side routing with the Navigation API: fetch the (prerendered) page and swap <body>.
+// Client-side routing with the Navigation API: fetch the (prerendered) page and swap <main>.
 // Browsers without the Navigation API keep regular full page loads.
 if ("navigation" in window) {
   navigation.addEventListener("navigate", (event) => {
@@ -11,16 +11,22 @@ if ("navigation" in window) {
       async handler() {
         const res = await fetch(url, { signal: event.signal });
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        document.body.replaceWith(doc.body);
+        runMonoJsx(doc.querySelector("script[data-mono-jsx]")?.textContent);
+        document.querySelector("main")!.replaceWith(doc.querySelector("main")!);
         document.title = doc.title;
-        // Scripts parsed by DOMParser are inert: recreate them so mono-jsx onClick handlers get registered.
-        for (const old of document.body.querySelectorAll("script")) {
-          const script = document.createElement("script");
-          for (const attr of old.attributes) script.setAttribute(attr.name, attr.value);
-          script.textContent = old.textContent;
-          old.replaceWith(script);
-        }
       },
     });
   });
+}
+
+// mono-jsx page script = "<runtime>/*!*/<page data: $F, $S, $E…>". The runtime is already loaded
+// (complete on every page, see MonoRuntime) and can't run twice, so only run the new page's data,
+// before <main> is swapped so it's there when the new elements connect.
+// Relies on mono-jsx internals: mono-jsx is pinned exactly in package.json, re-test navigation before upgrading.
+function runMonoJsx(code: string | undefined) {
+  if (!code) return;
+  const script = document.createElement("script");
+  script.textContent = code.slice(code.indexOf("/*!*/") + 5);
+  document.body.append(script);
+  script.remove();
 }
