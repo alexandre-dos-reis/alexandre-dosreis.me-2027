@@ -5,13 +5,17 @@
   "scripts": {
     "dev": "bun run --bun vite dev",
     "build": "bun run --bun vite build",
-    "preview": "bun .output/server/index.mjs"
+    "preview": "bun .output/server/index.mjs",
+    "test": "bun test"
   },
   "dependencies": {
-    "mono-jsx": "0.9.14",
     "nitro": "3.0.261103-rc"
   },
   "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "1.4.5",
+    "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "8.4.1"
   }
