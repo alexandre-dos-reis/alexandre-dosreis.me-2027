@@ -1,7 +1,7 @@
 // Server side of the JSX runtime: HTML rendering of pages (and of the web components they use).
-// Kept out of _runtime.ts so the browser bundle doesn't ship it.
-import { webComponents } from "./_generated.ts";
-import { type Component, isDynamic, type Node, read, TAG_ATTRIBUTES } from "./_runtime.ts";
+// Kept out of runtime.ts so the browser bundle doesn't ship it.
+import { webComponents } from "../web-components/_generated.ts";
+import { type Component, isDynamic, type Node, read, TAG_ATTRIBUTES } from "./runtime.ts";
 
 const components: Record<string, Component> = webComponents;
 

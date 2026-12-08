@@ -1,4 +1,4 @@
-import { useComputed, useEffect, useSignal } from "./_runtime.ts";
+import { useComputed, useEffect, useSignal } from "../jsx/runtime.ts";
 
 export default function XCounter(props: { start?: number }) {
   const count = useSignal(props.start ?? 0);

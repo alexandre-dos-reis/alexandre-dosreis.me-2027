@@ -20,7 +20,7 @@
     "vite": "8.4.1"
   },
   "imports": {
-    "#jsx/jsx-runtime": "./src/web-components/_runtime.ts",
-    "#jsx/jsx-dev-runtime": "./src/web-components/_runtime.ts"
+    "#jsx/jsx-runtime": "./src/jsx/runtime.ts",
+    "#jsx/jsx-dev-runtime": "./src/jsx/runtime.ts"
   }
 }

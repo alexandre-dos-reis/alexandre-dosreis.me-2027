@@ -8,7 +8,7 @@ bun install
 bun run dev        # http://localhost:3000
 bun run build      # prérendu dans .output/public
 bun run preview
-bun test           # runtime des web components
+bun test           # runtime JSX (src/jsx)
 bunx tsc --noEmit
 ```
 
@@ -17,7 +17,7 @@ src/
 ├── routes/           # une page = une URL (index.tsx → /, about.tsx → /about)
 ├── components/       # composants serveur (Layout…) : HTML seulement
 ├── web-components/   # web components interactifs : x-counter.tsx → <x-counter>
-│                     #   + _runtime.ts / _server.ts : le runtime JSX de tout le site
+├── jsx/              # runtime JSX de tout le site (runtime.ts : navigateur, server.ts : HTML)
 ├── client/main.ts    # routeur + chargement des web components
 └── styles.css        # Tailwind
 ```
@@ -28,7 +28,7 @@ src/
 // src/routes/about.tsx → /about
 import { defineHandler } from "nitro/h3";
 import { Layout } from "../components/Layout.tsx";
-import { html } from "../web-components/_server.ts";
+import { html } from "../jsx/server.ts";
 
 export default defineHandler(() =>
   html(
@@ -47,7 +47,7 @@ Le texte est échappé par défaut. Une page liée depuis une autre est prérend
 Un fichier `src/web-components/<balise>.tsx` (nom de balise en kebab-case, au moins un tiret, à plat) qui exporte une seule fonction par défaut :
 
 ```tsx
-import { useComputed, useEffect, useSignal } from "./_runtime.ts";
+import { useComputed, useEffect, useSignal } from "../jsx/runtime.ts";
 
 export default function XCounter(props: { start?: number }) {
   const count = useSignal(props.start ?? 0);

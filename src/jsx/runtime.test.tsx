@@ -1,7 +1,7 @@
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { describe, expect, test } from "bun:test";
-import { attributesToProps, mount, useComputed, useEffect, useSignal } from "./_runtime.ts";
-import { propsToAttributes, renderWebComponent, toHTML } from "./_server.ts";
+import { attributesToProps, mount, useComputed, useEffect, useSignal } from "./runtime.ts";
+import { propsToAttributes, renderWebComponent, toHTML } from "./server.ts";
 
 GlobalRegistrator.register();
 

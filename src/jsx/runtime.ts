@@ -1,5 +1,5 @@
 // The JSX runtime of the whole site (`#jsx`): JSX builds neutral nodes, rendered to HTML on the
-// server (pages, see _server.ts) and to DOM + signals in the browser (web components).
+// server (pages, see server.ts) and to DOM + signals in the browser (web components).
 // Why a custom one: docs/adr/0003-runtime-jsx-unique.md
 
 // ---------------------------------------------------------------- Reactivity
@@ -93,7 +93,7 @@ export { jsx as jsxs, jsx as jsxDEV };
 export const Fragment = (props: { children?: Node }) => props.children;
 
 // Known HTML/SVG tags only (a typo like <x-countr> is an error); web component tags are added by
-// _generated.ts. Attributes are not typed per element.
+// src/web-components/_generated.ts. Attributes are not typed per element.
 type Tags = { [K in keyof HTMLElementTagNameMap | keyof SVGElementTagNameMap]: Record<string, any> };
 
 export namespace JSX {

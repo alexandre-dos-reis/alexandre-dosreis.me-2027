@@ -1,6 +1,6 @@
 import { defineHandler } from "nitro/h3";
 import { Layout } from "../components/Layout.tsx";
-import { html } from "../web-components/_server.ts";
+import { html } from "../jsx/server.ts";
 
 export default defineHandler(() =>
   html(

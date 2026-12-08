@@ -28,13 +28,13 @@ export function generate(): string[] {
     tags.push(file.slice(0, -".tsx".length));
   }
   const code = `// Généré par plugins/web-components.ts : ne pas modifier.
-import type { WebComponentTag } from "./_runtime.ts";
+import type { WebComponentTag } from "../jsx/runtime.ts";
 ${tags.map((t) => `import ${pascal(t)} from "./${t}.tsx";`).join("\n")}
 
 export const webComponents = {${tags.map((t) => `\n  "${t}": ${pascal(t)},`).join("")}
 };
 
-declare module "./_runtime.ts" {
+declare module "../jsx/runtime.ts" {
   namespace JSX {
     interface IntrinsicElements {${tags.map((t) => `\n      "${t}": WebComponentTag<typeof ${pascal(t)}>;`).join("")}
     }
@@ -77,7 +77,7 @@ export function webComponents(): { vite: Plugin; nitro: NitroModule } {
         if (id.startsWith("\0" + ENTRY_ID)) {
           const tag = id.slice(ENTRY_ID.length + 1);
           return `import C from ${JSON.stringify(join(DIR, tag + ".tsx"))};
-import { defineWebComponent } from ${JSON.stringify(join(DIR, "_runtime.ts"))};
+import { defineWebComponent } from ${JSON.stringify(resolve("src/jsx/runtime.ts"))};
 defineWebComponent(${JSON.stringify(tag)}, C);`;
         }
         if (id === "\0" + MAP_ID) {
