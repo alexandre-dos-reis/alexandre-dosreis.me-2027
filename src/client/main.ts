@@ -1,7 +1,18 @@
+import webComponents from "virtual:web-components";
+
 console.log("Hello depuis le client 👋");
 
+/** Loads the web components used in `root`, only those present: each chunk defines its tag. */
+function loadWebComponents(root: ParentNode) {
+  for (const [tag, url] of Object.entries(webComponents)) {
+    // Plain native import (not analyzed by Vite, so no preload helper in this bundle).
+    if (!customElements.get(tag) && root.querySelector(tag)) import(/* @vite-ignore */ url);
+  }
+}
+loadWebComponents(document);
+
 // Client-side routing with the Navigation API: fetch the (prerendered) page and swap <main>.
-// Browsers without the Navigation API keep regular full page loads.
+// See docs/adr/0002-routeur-navigation-api-main.md. Without the Navigation API: regular page loads.
 if ("navigation" in window) {
   navigation.addEventListener("navigate", (event) => {
     const url = new URL(event.destination.url);
@@ -11,22 +22,11 @@ if ("navigation" in window) {
       async handler() {
         const res = await fetch(url, { signal: event.signal });
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        runMonoJsx(doc.querySelector("script[data-mono-jsx]")?.textContent);
-        document.querySelector("main")!.replaceWith(doc.querySelector("main")!);
+        const main = doc.querySelector("main")!;
+        document.querySelector("main")!.replaceWith(main);
         document.title = doc.title;
+        loadWebComponents(main);
       },
     });
   });
-}
-
-// mono-jsx page script = "<runtime>/*!*/<page data: $F, $S, $E…>". The runtime is already loaded
-// (complete on every page, see MonoRuntime) and can't run twice, so only run the new page's data,
-// before <main> is swapped so it's there when the new elements connect.
-// Relies on mono-jsx internals: mono-jsx is pinned exactly in package.json, re-test navigation before upgrading.
-function runMonoJsx(code: string | undefined) {
-  if (!code) return;
-  const script = document.createElement("script");
-  script.textContent = code.slice(code.indexOf("/*!*/") + 5);
-  document.body.append(script);
-  script.remove();
 }
