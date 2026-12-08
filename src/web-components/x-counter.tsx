@@ -1,4 +1,3 @@
-/** @jsxImportSource #wc */
 import { useComputed, useEffect, useSignal } from "./_runtime.ts";
 
 export default function XCounter(props: { start?: number }) {

@@ -5,8 +5,6 @@
     "": {
       "name": "alexandre-dosreis.me",
       "dependencies": {
-        "@kitajs/html": "5.0.0-next.4",
-        "@kitajs/nitro-html-plugin": "5.0.0-next.0",
         "nitro": "3.0.261103-rc",
       },
       "devDependencies": {
@@ -31,12 +29,6 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
-
-    "@kitajs/h3-html-plugin": ["@kitajs/h3-html-plugin@5.0.0-next.0", "", { "peerDependencies": { "@kitajs/html": "^5.0.0-next.2", "@kitajs/html-cli": "^5.0.0-next.0", "h3": "^2.0.8" }, "optionalPeers": ["@kitajs/html-cli"] }, "sha512-wmLxNK4845O7Vzd8t008pY1sMTTDApD1Ov4MruUhfvlx+pP9RjNItp/zkauDUBT1ukwRSHvcPL+2eXjEmSIgkA=="],
-
-    "@kitajs/html": ["@kitajs/html@5.0.0-next.4", "", { "dependencies": { "csstype": "3.2.3" } }, "sha512-SqrhxAUsQK+JPTpNWEN3/06uVbVaftj9Pwm++AfUfhzZHS41G4xro5rDQhNgXAq0aFUqcpUpGRhmsR9TAZVrNg=="],
-
-    "@kitajs/nitro-html-plugin": ["@kitajs/nitro-html-plugin@5.0.0-next.0", "", { "dependencies": { "@kitajs/h3-html-plugin": "^5.0.0-next.0", "tinyglobby": "^0.2.17" }, "peerDependencies": { "@kitajs/html": "^5.0.0-next.2", "@kitajs/html-cli": "^5.0.0-next.0", "nitro": "3.0.261103-rc || ^3.0.0" }, "optionalPeers": ["@kitajs/html-cli"] }, "sha512-eBr1TbnKqNuUO7nQiT7n1HyTm9XtY/CBInOmmcrPPGiGd6BS++CY5rOv8GteuGr59wcF3SgV2bdV6Onhq2L53w=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
 
@@ -157,8 +149,6 @@
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
     "crossws": ["crossws@0.4.17", "", { "peerDependencies": { "srvx": ">=0.11.5" }, "optionalPeers": ["srvx"] }, "sha512-YG2kyfafNXKmu7e6k64yrj6whrw7m5sBIsOSXOlJ/72X3TQWRQuw8DhvXFDcBk8HF77PnTSygnm7xpYCTnFpow=="],
-
-    "csstype": ["csstype@3.2.3", "", {}, "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="],
 
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
 

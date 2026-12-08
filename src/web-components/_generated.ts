@@ -6,7 +6,7 @@ export const webComponents = {
   "x-counter": XCounter,
 };
 
-declare global {
+declare module "./_runtime.ts" {
   namespace JSX {
     interface IntrinsicElements {
       "x-counter": WebComponentTag<typeof XCounter>;

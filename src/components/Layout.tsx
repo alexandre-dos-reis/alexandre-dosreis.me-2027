@@ -1,7 +1,7 @@
-import type { PropsWithChildren } from "@kitajs/html";
 import { script, style } from "#client-assets";
+import type { Node } from "../web-components/_runtime.ts";
 
-export function Layout(props: PropsWithChildren) {
+export function Layout(props: { children?: Node }) {
   return (
     <html lang="fr">
       <head>

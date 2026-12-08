@@ -9,8 +9,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@kitajs/html": "5.0.0-next.4",
-    "@kitajs/nitro-html-plugin": "5.0.0-next.0",
     "nitro": "3.0.261103-rc"
   },
   "devDependencies": {
@@ -22,9 +20,7 @@
     "vite": "8.4.1"
   },
   "imports": {
-    "#jsx/jsx-runtime": "./src/jsx-runtime.ts",
-    "#jsx/jsx-dev-runtime": "./src/jsx-runtime.ts",
-    "#wc/jsx-runtime": "./src/web-components/_runtime.ts",
-    "#wc/jsx-dev-runtime": "./src/web-components/_runtime.ts"
+    "#jsx/jsx-runtime": "./src/web-components/_runtime.ts",
+    "#jsx/jsx-dev-runtime": "./src/web-components/_runtime.ts"
   }
 }

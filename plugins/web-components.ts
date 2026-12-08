@@ -1,5 +1,5 @@
 // Web components (src/web-components/x-name.tsx → <x-name>):
-// - Vite: generates src/web-components/_generated.ts (server registry + typed tags for pages),
+// - Vite: generates src/web-components/_generated.ts (server registry + typed tags in JSX),
 //   validates file names, builds one client chunk per web component (it defines its tag) and
 //   gives the client the tag → URL map (`virtual:web-components`), and records the hashed asset URLs.
 // - Nitro: exposes those URLs to the server as `#client-assets` (dev: Vite source paths).
@@ -13,7 +13,6 @@ const GENERATED = join(DIR, "_generated.ts");
 const CLIENT_ENTRY = "src/client/main.ts";
 const STYLES = "src/styles.css";
 const TAG_FILE = /^[a-z][a-z0-9]*(-[a-z0-9]+)+\.tsx$/;
-const PRAGMA = "@jsxImportSource #wc";
 const MAP_ID = "virtual:web-components";
 const ENTRY_ID = "virtual:web-component/";
 
@@ -26,9 +25,6 @@ export function generate(): string[] {
     if (!TAG_FILE.test(file)) {
       throw new Error(`src/web-components/${file} : le nom doit être un nom de balise en kebab-case avec au moins un tiret (ex. x-counter.tsx).`);
     }
-    if (!readFileSync(join(DIR, file), "utf8").includes(PRAGMA)) {
-      throw new Error(`src/web-components/${file} : ajoute /** ${PRAGMA} */ en première ligne.`);
-    }
     tags.push(file.slice(0, -".tsx".length));
   }
   const code = `// Généré par plugins/web-components.ts : ne pas modifier.
@@ -38,7 +34,7 @@ ${tags.map((t) => `import ${pascal(t)} from "./${t}.tsx";`).join("\n")}
 export const webComponents = {${tags.map((t) => `\n  "${t}": ${pascal(t)},`).join("")}
 };
 
-declare global {
+declare module "./_runtime.ts" {
   namespace JSX {
     interface IntrinsicElements {${tags.map((t) => `\n      "${t}": WebComponentTag<typeof ${pascal(t)}>;`).join("")}
     }

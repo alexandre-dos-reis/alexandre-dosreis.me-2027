@@ -1,6 +1,6 @@
 # alexandre-dosreis.me-2027
 
-Site personnel : pages prérendues (Nitro + Vite + [Kita](https://html.kitajs.org)), Tailwind, navigation sans rechargement (Navigation API) et un minimum de JS dans le navigateur. Vocabulaire : [GLOSSARY.md](GLOSSARY.md), décisions : [docs/adr](docs/adr).
+Site personnel : pages prérendues (Nitro + Vite, JSX maison), Tailwind, navigation sans rechargement (Navigation API) et un minimum de JS dans le navigateur. Vocabulaire : [GLOSSARY.md](GLOSSARY.md), décisions : [docs/adr](docs/adr).
 
 ```sh
 mise install       # bun épinglé
@@ -14,19 +14,39 @@ bunx tsc --noEmit
 
 ```
 src/
-├── pages/            # une page = une URL (index.tsx → /, about.tsx → /about)
+├── routes/           # une page = une URL (index.tsx → /, about.tsx → /about)
 ├── components/       # composants serveur (Layout…) : HTML seulement
 ├── web-components/   # web components interactifs : x-counter.tsx → <x-counter>
+│                     #   + _runtime.ts / _server.ts : le runtime JSX de tout le site
 ├── client/main.ts    # routeur + chargement des web components
 └── styles.css        # Tailwind
 ```
 
-## Écrire un web component
-
-Un fichier `src/web-components/<balise>.tsx` (nom de balise en kebab-case, au moins un tiret, à plat), qui commence par le pragma et exporte une seule fonction par défaut :
+## Écrire une page
 
 ```tsx
-/** @jsxImportSource #wc */
+// src/routes/about.tsx → /about
+import { defineHandler } from "nitro/h3";
+import { Layout } from "../components/Layout.tsx";
+import { html } from "../web-components/_server.ts";
+
+export default defineHandler(() =>
+  html(
+    <Layout>
+      <h1 class="text-2xl font-bold">About</h1>
+      <x-counter start={0} class="mt-4 block" />
+    </Layout>,
+  ),
+);
+```
+
+Le texte est échappé par défaut. Une page liée depuis une autre est prérendue automatiquement.
+
+## Écrire un web component
+
+Un fichier `src/web-components/<balise>.tsx` (nom de balise en kebab-case, au moins un tiret, à plat) qui exporte une seule fonction par défaut :
+
+```tsx
 import { useComputed, useEffect, useSignal } from "./_runtime.ts";
 
 export default function XCounter(props: { start?: number }) {

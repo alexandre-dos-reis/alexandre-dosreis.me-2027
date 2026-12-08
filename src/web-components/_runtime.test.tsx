@@ -1,4 +1,3 @@
-/** @jsxImportSource #wc */
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { describe, expect, test } from "bun:test";
 import { attributesToProps, mount, useComputed, useEffect, useSignal } from "./_runtime.ts";
@@ -81,6 +80,17 @@ describe("server rendering", () => {
       </div>,
     );
     expect(html).toBe('<div class="a" data-x>&#60;b&#62;<br></div>');
+  });
+
+  test("pages: web component tags are rendered inside, onclick strings are kept", () => {
+    const html = toHTML(
+      <main>
+        <button onclick="go()">go</button>
+        <x-counter start={2} class="block" />
+      </main>,
+    );
+    expect(html).toStartWith('<main><button onclick="go()">go</button><x-counter start="2" class="block"><div');
+    expect(html).toContain('<output class="font-mono">2</output>');
   });
 
   test("renderWebComponent writes props as attributes and the component inside", () => {

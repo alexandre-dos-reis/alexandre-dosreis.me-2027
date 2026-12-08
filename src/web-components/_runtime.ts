@@ -1,6 +1,6 @@
-// Runtime of web components (src/web-components): signals, JSX → DOM in the browser,
-// JSX → HTML string on the server. Why a custom one: docs/adr/0001-runtime-web-components-sur-mesure.md
-// It is also the JSX runtime of web component files (`/** @jsxImportSource #wc */`).
+// The JSX runtime of the whole site (`#jsx`): JSX builds neutral nodes, rendered to HTML on the
+// server (pages, see _server.ts) and to DOM + signals in the browser (web components).
+// Why a custom one: docs/adr/0003-runtime-jsx-unique.md
 
 // ---------------------------------------------------------------- Reactivity
 
@@ -92,11 +92,13 @@ export function jsx(tag: string | Component, props: Record<string, any>): Node {
 export { jsx as jsxs, jsx as jsxDEV };
 export const Fragment = (props: { children?: Node }) => props.children;
 
+// Known HTML/SVG tags only (a typo like <x-countr> is an error); web component tags are added by
+// _generated.ts. Attributes are not typed per element.
+type Tags = { [K in keyof HTMLElementTagNameMap | keyof SVGElementTagNameMap]: Record<string, any> };
+
 export namespace JSX {
   export type Element = Node;
-  export interface IntrinsicElements {
-    [tag: string]: Record<string, any>;
-  }
+  export interface IntrinsicElements extends Tags {}
   export interface ElementChildrenAttribute {
     children: {};
   }
@@ -158,7 +160,7 @@ export function toDOM(node: Node): globalThis.Node {
   const el = document.createElement(node.tag);
   for (const [key, value] of Object.entries(node.props)) {
     if (key === "children") el.append(toDOM(value));
-    else if (key.startsWith("on")) el.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (key.startsWith("on") && typeof value === "function") el.addEventListener(key.slice(2).toLowerCase(), value);
     else bind(value, (v) => setAttribute(el, key, v));
   }
   return el;
