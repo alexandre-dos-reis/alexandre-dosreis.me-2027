@@ -21,7 +21,7 @@ src/                    # le site
 framework/              # ce qui fait tourner le site
 ├── jsx/runtime.ts      # @jsx : runtime JSX (nœuds, signaux, DOM dans le navigateur)
 ├── jsx/server.ts       # @jsx/server : rendu HTML (une route qui renvoie du JSX répond en HTML)
-├── nitro.ts            # plugin Nitro : charge jsx/server.ts
+├── nitro.ts            # plugin Nitro : charge jsx/server.ts, ajoute le CSS/JS client au <head> des pages
 ├── client.ts           # routeur Navigation API + chargement des web components
 ├── vite.ts             # plugin Vite + module Nitro
 └── generated.ts        # généré : registre et types des web components (à commiter)
@@ -44,7 +44,7 @@ export default defineHandler(() => (
 ));
 ```
 
-Une route peut renvoyer directement du JSX : il est envoyé en HTML (avec `<!doctype html>` si c'est un `<html>`). Le texte est échappé par défaut. Une page liée depuis une autre est prérendue automatiquement.
+Une route peut renvoyer directement du JSX : il est envoyé en HTML (avec `<!doctype html>` si c'est un `<html>`). Le CSS et le JS client sont ajoutés automatiquement à la fin du `<head>` de chaque page (créé s'il manque) : le `Layout` peut avoir son propre `<head>` (`<title>`, meta…) sans s'en occuper. Le texte est échappé par défaut. Une page liée depuis une autre est prérendue automatiquement.
 
 ## Écrire un web component
 

@@ -1,7 +1,7 @@
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { describe, expect, test } from "bun:test";
 import { attributesToProps, mount, useComputed, useEffect, useSignal } from "./runtime.ts";
-import { propsToAttributes, renderWebComponent, toHTML } from "./server.ts";
+import { propsToAttributes, renderWebComponent, setHeadTags, toHTML } from "./server.ts";
 
 GlobalRegistrator.register();
 
@@ -96,9 +96,18 @@ describe("server rendering", () => {
   test("a JSX element returned by a route is an HTML response (doctype for <html>)", () => {
     const page = (<html><p>hi</p></html>) as any;
     expect(page[Symbol.for("h3.HTTPResponse")]).toBe(true);
-    expect(page.body).toBe("<!doctype html><html><p>hi</p></html>");
+    expect(page.body).toBe("<!doctype html><html><head></head><p>hi</p></html>");
     expect(page.headers.get("content-type")).toBe("text/html; charset=utf-8");
     expect((<p>hi</p> as any).body).toBe("<p>hi</p>");
+  });
+
+  test("head tags (client CSS/JS) are added to every page", () => {
+    setHeadTags('<script src="/c.js"></script>');
+    expect((<html lang="fr"><p /></html> as any).body).toBe('<!doctype html><html lang="fr"><head><script src="/c.js"></script></head><p></p></html>');
+    expect((<html><head><title>t</title></head></html> as any).body).toBe(
+      '<!doctype html><html><head><title>t</title><script src="/c.js"></script></head></html>',
+    );
+    setHeadTags("");
   });
 
   test("renderWebComponent writes props as attributes and the component inside", () => {

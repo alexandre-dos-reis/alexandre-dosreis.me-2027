@@ -3,7 +3,7 @@
 //   validates file names, builds one client chunk per web component (it defines its tag) and
 //   gives the client the tag → URL map (`virtual:web-components`), and records the hashed asset URLs.
 // - Nitro: exposes those URLs to the server as `#client-assets` (dev: Vite source paths), and
-//   loads framework/nitro.ts (routes can return JSX).
+//   loads framework/nitro.ts (routes can return JSX, client CSS/JS added to each page's <head>).
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { NitroModule } from "nitro/types";
