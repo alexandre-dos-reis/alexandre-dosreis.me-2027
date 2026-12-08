@@ -1,4 +1,4 @@
-// The JSX runtime of the whole site (`#jsx`): JSX builds neutral nodes, rendered to HTML on the
+// The JSX runtime of the whole site (`@jsx`): JSX builds neutral nodes, rendered to HTML on the
 // server (pages, see server.ts) and to DOM + signals in the browser (web components).
 // Why a custom one: docs/adr/0003-runtime-jsx-unique.md
 
@@ -82,18 +82,26 @@ export function useEffect(fn: () => void | (() => void)) {
 
 // ---------------------------------------------------------------- JSX
 
-type Element = { tag: string; props: Record<string, any> };
-export type Node = null | undefined | boolean | string | number | Reactive<unknown> | (() => unknown) | Element | Node[];
+/** A JSX element. On the server, server.ts also makes it an HTTP response (its HTML). */
+export class El {
+  tag: string;
+  props: Record<string, any>;
+  constructor(tag: string, props: Record<string, any>) {
+    this.tag = tag;
+    this.props = props;
+  }
+}
+export type Node = null | undefined | boolean | string | number | Reactive<unknown> | (() => unknown) | El | Node[];
 export type Component = (props: any) => Node;
 
 export function jsx(tag: string | Component, props: Record<string, any>): Node {
-  return typeof tag === "function" ? tag(props) : { tag, props };
+  return typeof tag === "function" ? tag(props) : new El(tag, props);
 }
 export { jsx as jsxs, jsx as jsxDEV };
 export const Fragment = (props: { children?: Node }) => props.children;
 
 // Known HTML/SVG tags only (a typo like <x-countr> is an error); web component tags are added by
-// src/web-components/_generated.ts. Attributes are not typed per element.
+// framework/generated.ts. Attributes are not typed per element.
 type Tags = { [K in keyof HTMLElementTagNameMap | keyof SVGElementTagNameMap]: Record<string, any> };
 
 export namespace JSX {

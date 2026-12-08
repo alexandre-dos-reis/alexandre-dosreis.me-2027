@@ -8,46 +8,50 @@ bun install
 bun run dev        # http://localhost:3000
 bun run build      # prérendu dans .output/public
 bun run preview
-bun test           # runtime JSX (src/jsx)
+bun test           # runtime JSX (framework/jsx)
 bunx tsc --noEmit
 ```
 
 ```
-src/
-├── routes/           # une page = une URL (index.tsx → /, about.tsx → /about)
-├── components/       # composants serveur (Layout…) : HTML seulement
-├── web-components/   # web components interactifs : x-counter.tsx → <x-counter>
-├── jsx/              # runtime JSX de tout le site (runtime.ts : navigateur, server.ts : HTML)
-├── client/main.ts    # routeur + chargement des web components
-└── styles.css        # Tailwind
+src/                    # le site
+├── routes/             # une page = une URL (index.tsx → /, about.tsx → /about)
+├── components/         # composants serveur (Layout…) : HTML seulement
+├── web-components/     # web components interactifs : x-counter.tsx → <x-counter>
+└── styles.css          # Tailwind
+framework/              # ce qui fait tourner le site
+├── jsx/runtime.ts      # @jsx : runtime JSX (nœuds, signaux, DOM dans le navigateur)
+├── jsx/server.ts       # @jsx/server : rendu HTML (une route qui renvoie du JSX répond en HTML)
+├── nitro.ts            # plugin Nitro : charge jsx/server.ts
+├── client.ts           # routeur Navigation API + chargement des web components
+├── vite.ts             # plugin Vite + module Nitro
+└── generated.ts        # généré : registre et types des web components (à commiter)
 ```
+
+Alias (`tsconfig.json` → `paths`) : `@jsx`, `@jsx/server`, `@/…` = `src/…`.
 
 ## Écrire une page
 
 ```tsx
 // src/routes/about.tsx → /about
 import { defineHandler } from "nitro/h3";
-import { Layout } from "../components/Layout.tsx";
-import { html } from "../jsx/server.ts";
+import { Layout } from "@/components/Layout.tsx";
 
-export default defineHandler(() =>
-  html(
-    <Layout>
-      <h1 class="text-2xl font-bold">About</h1>
-      <x-counter start={0} class="mt-4 block" />
-    </Layout>,
-  ),
-);
+export default defineHandler(() => (
+  <Layout>
+    <h1 class="text-2xl font-bold">About</h1>
+    <x-counter start={0} class="mt-4 block" />
+  </Layout>
+));
 ```
 
-Le texte est échappé par défaut. Une page liée depuis une autre est prérendue automatiquement.
+Une route peut renvoyer directement du JSX : il est envoyé en HTML (avec `<!doctype html>` si c'est un `<html>`). Le texte est échappé par défaut. Une page liée depuis une autre est prérendue automatiquement.
 
 ## Écrire un web component
 
 Un fichier `src/web-components/<balise>.tsx` (nom de balise en kebab-case, au moins un tiret, à plat) qui exporte une seule fonction par défaut :
 
 ```tsx
-import { useComputed, useEffect, useSignal } from "../jsx/runtime.ts";
+import { useComputed, useEffect, useSignal } from "@jsx";
 
 export default function XCounter(props: { start?: number }) {
   const count = useSignal(props.start ?? 0);
@@ -64,7 +68,7 @@ export default function XCounter(props: { start?: number }) {
 }
 ```
 
-Puis dans une page, sans import : `<x-counter start={2} class="mt-4 block" />`. Les props sont typées par le paramètre de la fonction (`src/web-components/_generated.ts` est régénéré par le plugin Vite : à commiter).
+Puis dans une page, sans import : `<x-counter start={2} class="mt-4 block" />`. Les props sont typées par le paramètre de la fonction (`framework/generated.ts` est régénéré par le plugin Vite : à commiter).
 
 Le web component est rendu en HTML avec la page (visible sans JS), puis son JS (un petit fichier par balise) est chargé seulement si la balise est présente, et il redessine son contenu.
 

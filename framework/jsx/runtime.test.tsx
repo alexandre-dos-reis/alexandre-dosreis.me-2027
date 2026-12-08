@@ -93,6 +93,14 @@ describe("server rendering", () => {
     expect(html).toContain('<output class="font-mono">2</output>');
   });
 
+  test("a JSX element returned by a route is an HTML response (doctype for <html>)", () => {
+    const page = (<html><p>hi</p></html>) as any;
+    expect(page[Symbol.for("h3.HTTPResponse")]).toBe(true);
+    expect(page.body).toBe("<!doctype html><html><p>hi</p></html>");
+    expect(page.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    expect((<p>hi</p> as any).body).toBe("<p>hi</p>");
+  });
+
   test("renderWebComponent writes props as attributes and the component inside", () => {
     const Greet = (props: { name: string }) => <p>Hi {props.name}</p>;
     expect(renderWebComponent("x-greet", Greet, { name: "Ana", class: "block" })).toBe(

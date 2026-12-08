@@ -2,10 +2,27 @@
   "extends": "nitro/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "#jsx",
+    "jsxImportSource": "@jsx",
     "types": [
       "vite/client",
       "bun"
-    ]
+    ],
+    "paths": {
+      "@jsx": [
+        "./framework/jsx/runtime.ts"
+      ],
+      "@jsx/server": [
+        "./framework/jsx/server.ts"
+      ],
+      "@jsx/jsx-runtime": [
+        "./framework/jsx/runtime.ts"
+      ],
+      "@jsx/jsx-dev-runtime": [
+        "./framework/jsx/runtime.ts"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Un seul runtime JSX, sur mesure, pour tout le site
 
-Pages, composants serveur et web components utilisent le même runtime JSX maison (`#jsx` → `src/jsx/runtime.ts`) : le JSX construit des nœuds neutres, rendus en HTML sur le serveur (`src/jsx/server.ts`, prérendu) et en DOM + signaux dans le navigateur (web components, re-rendu à l'activation, un chunk par balise). Raisons : le budget JS (< 1 Ko gzip sans web component, < 2 Ko avec un composant simple), qu'aucune librairie existante ne tenait, et un seul modèle d'écriture, sans pragma par fichier (comme Brisa, qui a un seul `jsxImportSource`).
+Pages, composants serveur et web components utilisent le même runtime JSX maison (alias `@jsx` → `framework/jsx/runtime.ts`) : le JSX construit des nœuds neutres, rendus en HTML sur le serveur (`framework/jsx/server.ts`, prérendu) et en DOM + signaux dans le navigateur (web components, re-rendu à l'activation, un chunk par balise). Raisons : le budget JS (< 1 Ko gzip sans web component, < 2 Ko avec un composant simple), qu'aucune librairie existante ne tenait, et un seul modèle d'écriture, sans pragma par fichier (comme Brisa, qui a un seul `jsxImportSource`).
 
 ## Considered Options
 

@@ -1,16 +1,17 @@
-// Web components (src/web-components/x-name.tsx → <x-name>):
-// - Vite: generates src/web-components/_generated.ts (server registry + typed tags in JSX),
+// Vite plugin + Nitro module of the site framework. Web components (src/web-components/x-name.tsx → <x-name>):
+// - Vite: generates framework/generated.ts (server registry + typed tags in JSX),
 //   validates file names, builds one client chunk per web component (it defines its tag) and
 //   gives the client the tag → URL map (`virtual:web-components`), and records the hashed asset URLs.
-// - Nitro: exposes those URLs to the server as `#client-assets` (dev: Vite source paths).
+// - Nitro: exposes those URLs to the server as `#client-assets` (dev: Vite source paths), and
+//   loads framework/nitro.ts (routes can return JSX).
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { NitroModule } from "nitro/types";
 import type { Plugin } from "vite";
 
 const DIR = resolve("src/web-components");
-const GENERATED = join(DIR, "_generated.ts");
-const CLIENT_ENTRY = "src/client/main.ts";
+const GENERATED = resolve("framework/generated.ts");
+const CLIENT_ENTRY = "framework/client.ts";
 const STYLES = "src/styles.css";
 const TAG_FILE = /^[a-z][a-z0-9]*(-[a-z0-9]+)+\.tsx$/;
 const MAP_ID = "virtual:web-components";
@@ -27,14 +28,14 @@ export function generate(): string[] {
     }
     tags.push(file.slice(0, -".tsx".length));
   }
-  const code = `// Généré par plugins/web-components.ts : ne pas modifier.
-import type { WebComponentTag } from "../jsx/runtime.ts";
-${tags.map((t) => `import ${pascal(t)} from "./${t}.tsx";`).join("\n")}
+  const code = `// Généré par framework/vite.ts : ne pas modifier.
+import type { WebComponentTag } from "@jsx";
+${tags.map((t) => `import ${pascal(t)} from "@/web-components/${t}.tsx";`).join("\n")}
 
 export const webComponents = {${tags.map((t) => `\n  "${t}": ${pascal(t)},`).join("")}
 };
 
-declare module "../jsx/runtime.ts" {
+declare module "@jsx" {
   namespace JSX {
     interface IntrinsicElements {${tags.map((t) => `\n      "${t}": WebComponentTag<typeof ${pascal(t)}>;`).join("")}
     }
@@ -77,7 +78,7 @@ export function webComponents(): { vite: Plugin; nitro: NitroModule } {
         if (id.startsWith("\0" + ENTRY_ID)) {
           const tag = id.slice(ENTRY_ID.length + 1);
           return `import C from ${JSON.stringify(join(DIR, tag + ".tsx"))};
-import { defineWebComponent } from ${JSON.stringify(resolve("src/jsx/runtime.ts"))};
+import { defineWebComponent } from ${JSON.stringify(resolve("framework/jsx/runtime.ts"))};
 defineWebComponent(${JSON.stringify(tag)}, C);`;
         }
         if (id === "\0" + MAP_ID) {
@@ -99,6 +100,7 @@ defineWebComponent(${JSON.stringify(tag)}, C);`;
     nitro: {
       name: "web-components",
       setup(nitro) {
+        nitro.options.plugins.push(resolve("framework/nitro.ts"));
         nitro.options.virtual["#client-assets"] = () => {
           const urls = nitro.options.dev ? { script: "/" + CLIENT_ENTRY, style: "/" + STYLES } : assets;
           if (!urls) throw new Error("web-components : le build client doit précéder le build serveur.");

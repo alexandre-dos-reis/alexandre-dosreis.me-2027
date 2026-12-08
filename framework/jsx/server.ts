@@ -1,7 +1,7 @@
 // Server side of the JSX runtime: HTML rendering of pages (and of the web components they use).
-// Kept out of runtime.ts so the browser bundle doesn't ship it.
-import { webComponents } from "../web-components/_generated.ts";
-import { type Component, isDynamic, type Node, read, TAG_ATTRIBUTES } from "./runtime.ts";
+// Kept out of runtime.ts so the browser bundle doesn't ship it. Loaded by framework/nitro.ts.
+import { webComponents } from "../generated.ts";
+import { type Component, El, isDynamic, type Node, read, TAG_ATTRIBUTES } from "./runtime.ts";
 
 const components: Record<string, Component> = webComponents;
 
@@ -46,6 +46,16 @@ export function renderWebComponent(tag: string, C: Component, props: Record<stri
   return `<${tag}${propsToAttributes(props)}>${toHTML(C(own))}</${tag}>`;
 }
 
-/** A full page response: `export default defineHandler(() => html(<Layout>…</Layout>))`. */
-export const html = (node: Node) =>
-  new Response("<!doctype html>" + toHTML(node), { headers: { "content-type": "text/html; charset=utf-8" } });
+// A route can return JSX directly (`defineHandler(() => <Layout>…</Layout>)`): h3 sends any object
+// marked with this symbol as a response, using its `body` and `headers`.
+Object.defineProperties(El.prototype, {
+  [Symbol.for("h3.HTTPResponse")]: { value: true },
+  body: {
+    get(this: El) {
+      return (this.tag === "html" ? "<!doctype html>" : "") + toHTML(this);
+    },
+  },
+  headers: {
+    get: () => new Headers({ "content-type": "text/html; charset=utf-8" }),
+  },
+});

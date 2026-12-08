@@ -1,5 +1,5 @@
 import { script, style } from "#client-assets";
-import type { Node } from "../jsx/runtime.ts";
+import type { Node } from "@jsx";
 
 export function Layout(props: { children?: Node }) {
   return (
