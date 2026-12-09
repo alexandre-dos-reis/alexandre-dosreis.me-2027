@@ -38,7 +38,7 @@ export function Layout(props: { title?: string; children?: Node }) {
         <main class="mx-auto mt-16 w-full max-w-3xl flex-1 px-8">{props.children}</main>
         <footer class="mt-24 border-t border-white/5 py-8 text-center text-sm text-discret">
           <p>
-            <a href="https://github.com/alexandre-dos-reis/alexandre-dosreis.me-2027">Code source</a> | © 2026
+            <a href="/ce-site">Ce site</a> · <a href="https://github.com/alexandre-dos-reis/alexandre-dosreis.me-2027">Code source</a> · © 2026
           </p>
         </footer>
       </body>

@@ -47,3 +47,7 @@ _Avoid_: diplôme, cursus
 **Projet**:
 Un dépôt GitHub sur lequel Alexandre a travaillé, présenté sur la **Page** des projets. Il peut être public (ses informations viennent de GitHub) ou privé (décrit à la main, sans lien vers le code), et appartenir à Alexandre ou à une organisation.
 _Avoid_: repo, réalisation
+
+**Ce site**:
+La **Page**, reliée depuis le pied de page, qui présente les technos et les choix techniques du site lui-même.
+_Avoid_: colophon, à propos
