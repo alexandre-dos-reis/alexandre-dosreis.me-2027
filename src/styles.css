@@ -29,7 +29,7 @@
   --color-titre: var(--color-gray-100);
   --color-accent: var(--color-yellow-400);
   /* Seconde couleur, réservée aux Formations sur la Frise. */
-  --color-formation: var(--color-violet-400);
+  --color-formation: var(--color-teal-400);
 }
 
 @theme {

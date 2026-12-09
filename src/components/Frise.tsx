@@ -1,7 +1,7 @@
 import { Pastille } from "@/components/Pastille";
 import { type Etape, formatMois } from "@/data/parcours";
 
-// Expérience en jaune (l'accent du site), Formation en violet : liseré, type, année et teinte de la carte.
+// Expérience en jaune (l'accent du site), Formation en turquoise : liseré, type, année et teinte de la carte.
 const styles = {
   Expérience: { type: "text-accent", annee: "bg-accent text-fond", carte: "border-accent/80 bg-surface/60" },
   Formation: { type: "text-formation", annee: "bg-formation text-fond", carte: "border-formation/80 bg-linear-to-br from-formation/15 to-surface/60" },
