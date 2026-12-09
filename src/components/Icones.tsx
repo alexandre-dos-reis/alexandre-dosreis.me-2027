@@ -53,6 +53,14 @@ export const SoleilLune = () => (
   </Svg>
 );
 
+export const Menu = () => (
+  <Svg>
+    <path d="M4 12h16" />
+    <path d="M4 6h16" />
+    <path d="M4 18h16" />
+  </Svg>
+);
+
 export const Fleche = () => (
   <Svg>
     <path d="M5 12h14" />
