@@ -20,9 +20,10 @@
 
 /* La palette du site : un neutre (les gris bleutés de Tailwind) et un seul accent. Rien d'autre en dur. */
 @theme inline {
-  --color-fond: var(--color-gray-800);
-  --color-surface: var(--color-gray-900);
-  --color-trait: var(--color-gray-600);
+  /* Fond plus sombre que les cartes : les cartes ressortent au lieu de se creuser. */
+  --color-fond: var(--color-gray-900);
+  --color-surface: var(--color-gray-800);
+  --color-trait: var(--color-gray-700);
   --color-discret: var(--color-gray-400);
   --color-texte: var(--color-gray-300);
   --color-titre: var(--color-gray-100);
@@ -37,9 +38,6 @@
 @layer base {
   html {
     @apply bg-fond font-sans text-texte antialiased;
-    /* Halo discret en haut de page, pour sortir de l'aplat gris. */
-    background-image: radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent);
-    background-repeat: no-repeat;
   }
   body {
     @apply overflow-y-scroll;
