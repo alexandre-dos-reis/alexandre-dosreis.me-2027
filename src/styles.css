@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Style repris de l'ancien alexandre-dosreis.me : sombre uniquement. */
+/* Style repris de l'ancien alexandre-dosreis.me, en clair et en sombre. */
 
 @font-face {
   font-family: "dancing";
@@ -18,18 +18,38 @@
   font-display: swap;
 }
 
-/* La palette du site : un neutre (les gris bleutés de Tailwind), un accent et la couleur des Formations. Les pastilles de technos ont chacune leur teinte (components/Pastille.tsx). */
+/* Thème clair ou sombre : celui du système, sauf choix fait avec le bouton du header (data-theme, retenu
+ * dans localStorage, components/Layout.tsx). Chaque couleur donne ses deux valeurs : light-dark(clair, sombre). */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* La palette du site : un neutre (stone sur fond crème en clair, ardoise en sombre), un accent et la couleur des Formations. */
 @theme inline {
-  /* Fond plus sombre que les cartes : les cartes ressortent au lieu de se creuser. */
-  --color-fond: var(--color-gray-900);
-  --color-surface: var(--color-gray-800);
-  --color-trait: var(--color-gray-700);
-  --color-discret: var(--color-gray-400);
-  --color-texte: var(--color-gray-300);
-  --color-titre: var(--color-gray-100);
-  --color-accent: var(--color-yellow-400);
+  /* Les cartes ressortent du fond : blanches sur crème, plus claires que le fond en sombre. */
+  --color-fond: light-dark(var(--color-orange-50), var(--color-slate-950));
+  --color-surface: light-dark(var(--color-white), var(--color-slate-900));
+  --color-trait: light-dark(var(--color-stone-200), var(--color-slate-800));
+  --color-discret: light-dark(var(--color-stone-500), var(--color-slate-400));
+  --color-texte: light-dark(var(--color-stone-700), var(--color-slate-300));
+  --color-titre: light-dark(var(--color-stone-900), var(--color-slate-50));
+  /* Jaune, comme l'ancien site. En sombre : moins acide que yellow-400. En clair, un jaune vif ne se lit pas
+   * sur crème : ocre doré, contraste 4,9 sur le fond et 5,2 avec du texte blanc dessus (AA). */
+  --color-accent: light-dark(oklch(54% 0.13 75), oklch(87% 0.16 90));
   /* Seconde couleur, réservée aux Formations sur la Frise. */
-  --color-formation: var(--color-teal-400);
+  --color-formation: light-dark(var(--color-teal-700), var(--color-violet-400));
+  /* Voile translucide des traits fins et fonds légers (utilisé à 5-10 %) : contraste avec le fond. */
+  --color-voile: light-dark(var(--color-black), var(--color-white));
+  --color-ombre: light-dark(var(--color-stone-900), var(--color-black));
+  /* Pastilles de technos : la teinte --h vient du nom (components/Pastille.tsx). */
+  --color-pastille: light-dark(oklch(55% 0.12 var(--h)), oklch(70% 0.12 var(--h)));
+  --color-pastille-texte: light-dark(oklch(40% 0.1 var(--h)), oklch(85% 0.1 var(--h)));
 }
 
 @theme {
@@ -53,7 +73,8 @@
     @apply text-4xl font-bold sm:text-5xl md:text-6xl;
   }
   h2 {
-    @apply mb-6 text-2xl;
+    /* Trait épais décalé sous les titres de section (idée reprise de uses.craftz.dog). */
+    @apply mb-6 text-2xl underline decoration-accent/40 decoration-1 underline-offset-4;
   }
   h3 {
     @apply text-xl;

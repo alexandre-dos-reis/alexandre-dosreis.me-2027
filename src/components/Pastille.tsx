@@ -9,7 +9,7 @@ export function teinte(nom: string): number {
 export const Pastille = (props: { children?: string }) => (
   <span
     style={`--h: ${teinte(props.children ?? "")}`}
-    class="rounded-full bg-[oklch(70%_0.12_var(--h)/0.14)] px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-[oklch(85%_0.1_var(--h))] ring-1 ring-[oklch(70%_0.12_var(--h)/0.35)]"
+    class="rounded-full bg-pastille/14 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-pastille-texte ring-1 ring-pastille/35"
   >
     {props.children}
   </span>

@@ -18,7 +18,7 @@ export default defineHandler(() => (
       <h2>Technos</h2>
       <dl class="grid gap-5 sm:grid-cols-2">
         {technos.map((t) => (
-          <div class="rounded-xl bg-surface/60 p-5 ring-1 ring-white/5">
+          <div class="rounded-xl bg-surface/60 p-5 ring-1 ring-voile/5">
             <dt class="mb-3 font-semibold text-titre">{t.famille}</dt>
             <dd class="flex flex-wrap gap-1.5">
               {t.items.map((i) => (

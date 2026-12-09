@@ -46,7 +46,7 @@ export function Frise(props: { etapes: Etape[] }) {
                 {e.debut.slice(0, 4)}
               </span>
               <article
-                class={`group/carte relative overflow-hidden rounded-xl border-t-2 p-5 ring-1 ring-white/5 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 ${c.carte}`}
+                class={`group/carte relative overflow-hidden rounded-xl border-t-2 p-5 ring-1 ring-voile/5 shadow-lg shadow-ombre/20 transition hover:-translate-y-0.5 ${c.carte}`}
               >
                 {e.photo && (
                   <img

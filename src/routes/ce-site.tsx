@@ -48,7 +48,7 @@ export default defineHandler(() => (
       <h2>Les technos</h2>
       <ul class="grid gap-5 sm:grid-cols-2">
         {technos.map((t) => (
-          <li class="rounded-xl bg-surface/60 p-5 ring-1 ring-white/5">
+          <li class="rounded-xl bg-surface/60 p-5 ring-1 ring-voile/5">
             <a href={t.href} class="mb-3 inline-block">
               <Pastille>{t.nom}</Pastille>
             </a>
