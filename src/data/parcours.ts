@@ -143,7 +143,7 @@ export const etapes: Etape[] = [
 export const technos: { famille: string; items: string[] }[] = [
   { famille: "Web", items: ["HTML", "CSS", "Sass", "Tailwind", "Markdown"] },
   { famille: "Frontend", items: ["JavaScript", "TypeScript", "React", "Three.js", "Qwik", "Angular", "htmx"] },
-  { famille: "Backend", items: ["Node.js", "Bun", ".NET", "Symfony", "MySQL", "PostgreSQL", "Directus"] },
+  { famille: "Backend", items: ["Node.js", "Bun", ".NET", "Symfony", "MySQL", "PostgreSQL", "graphile-worker", "Directus"] },
   { famille: "Fullstack", items: ["Next.js", "TanStack Start", "Astro"] },
   { famille: "DevOps & système", items: ["Linux", "Nix", "Kubernetes", "Ansible", "Docker", "Vagrant", "GitHub Actions"] },
 ];
