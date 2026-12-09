@@ -12,7 +12,7 @@ const contacts = [
 export default defineHandler(async () => {
   const dernier = (await projetsOpenSource()).find((r) => r.description);
   const enCeMoment = [
-    { titre: "everywhere-app", texte: "Je crée une société qui met en relation recruteurs et candidats.", href: "/projets", lien: "Voir les projets" },
+    { titre: "everywhere-jobs", texte: "Je crée une société qui met en relation recruteurs et candidats.", href: "/projets", lien: "Voir les projets" },
     { titre: "Freelance", texte: "Je réalise des sites et des applications sur mesure pour des clients.", href: "/parcours", lien: "Voir le parcours" },
     ...(dernier ? [{ titre: dernier.name, texte: dernier.description!, href: dernier.html_url, lien: "Dernier projet open source" }] : []),
   ];

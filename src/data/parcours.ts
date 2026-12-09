@@ -22,7 +22,7 @@ export const etapes: Etape[] = [
   {
     type: "Expérience",
     titre: "Fondateur",
-    lieux: [{ label: "everywhere-app" }],
+    lieux: [{ label: "everywhere-jobs" }],
     localisation: "Alençon",
     debut: "2026-01", // TODO: date de création réelle
     description: "Création d'une société qui met en relation recruteurs et candidats.",
