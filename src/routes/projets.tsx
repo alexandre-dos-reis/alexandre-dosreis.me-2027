@@ -1,5 +1,5 @@
 import { defineHandler } from "nitro/h3";
-import { Pastille } from "@/components/Frise";
+import { Pastille } from "@/components/Pastille";
 import { Layout } from "@/components/Layout";
 import { type ProjetOpenSource, projetsOpenSource, projetsPro } from "@/data/projets";
 

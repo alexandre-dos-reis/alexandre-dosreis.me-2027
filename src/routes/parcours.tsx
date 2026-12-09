@@ -1,5 +1,6 @@
 import { defineHandler } from "nitro/h3";
-import { Frise, Pastille } from "@/components/Frise";
+import { Frise } from "@/components/Frise";
+import { Pastille } from "@/components/Pastille";
 import { Layout } from "@/components/Layout";
 import { etapes, langues, technos } from "@/data/parcours";
 
@@ -9,7 +10,7 @@ export default defineHandler(() => (
     <p class="mb-6 text-lg text-discret">D'ingénieur du son à développeur et fondateur : une branche par étape, la plus récente en haut.</p>
     <p class="mb-14 flex gap-5 text-sm">
       <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-accent" /> Expérience</span>
-      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full ring-1 ring-accent ring-inset" /> Formation</span>
+      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-formation" /> Formation</span>
     </p>
     <Frise etapes={etapes} />
 

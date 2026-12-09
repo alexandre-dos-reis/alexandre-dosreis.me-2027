@@ -1,15 +1,10 @@
+import { Pastille } from "@/components/Pastille";
 import { type Etape, formatMois } from "@/data/parcours";
 
-export const Pastille = (props: { children?: string }) => (
-  <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-titre ring-1 ring-white/10">
-    {props.children}
-  </span>
-);
-
-// Une seule couleur d'accent : pleine pour une Expérience, en contour pour une Formation.
+// Expérience en jaune (l'accent du site), Formation en violet : liseré, type, année et teinte de la carte.
 const styles = {
-  Expérience: { type: "text-accent", annee: "bg-accent text-fond", bord: "border-accent/70" },
-  Formation: { type: "text-titre", annee: "bg-fond text-accent border border-accent", bord: "border-trait" },
+  Expérience: { type: "text-accent", annee: "bg-accent text-fond", carte: "border-accent/80 bg-surface/60" },
+  Formation: { type: "text-formation", annee: "bg-formation text-fond", carte: "border-formation/80 bg-linear-to-br from-formation/15 to-surface/60" },
 };
 
 /**
@@ -19,7 +14,7 @@ const styles = {
  */
 export function Frise(props: { etapes: Etape[] }) {
   return (
-    <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-trait/0 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
+    <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-formation/60 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
       {props.etapes.map((e, i) => {
         const c = styles[e.type];
         return (
@@ -35,7 +30,7 @@ export function Frise(props: { etapes: Etape[] }) {
               {e.debut.slice(0, 4)}
             </span>
             <article
-              class={`group/carte relative overflow-hidden rounded-xl border-t-2 bg-surface/60 p-5 ring-1 ring-white/5 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 ${c.bord}`}
+              class={`group/carte relative overflow-hidden rounded-xl border-t-2 p-5 ring-1 ring-white/5 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 ${c.carte}`}
             >
               {e.photo && (
                 <img
