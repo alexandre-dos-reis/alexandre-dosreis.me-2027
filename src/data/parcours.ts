@@ -145,7 +145,7 @@ export const technos: { famille: string; items: string[] }[] = [
   { famille: "Frontend", items: ["JavaScript", "TypeScript", "React", "Three.js", "Qwik", "Angular", "htmx"] },
   { famille: "Backend", items: ["Node.js", "Bun", ".NET", "Symfony", "MySQL", "PostgreSQL", "graphile-worker", "Directus"] },
   { famille: "Fullstack", items: ["Next.js", "TanStack Start", "Astro"] },
-  { famille: "DevOps & système", items: ["Linux", "Nix", "Kubernetes", "Ansible", "Docker", "Vagrant", "GitHub Actions"] },
+  { famille: "DevOps & système", items: ["Linux", "Nix", "Lua", "Kubernetes", "Ansible", "Docker", "Vagrant", "GitHub Actions"] },
 ];
 
 export const langues = ["🇫🇷 Français courant", "🇵🇹 Portugais courant", "🇬🇧 Anglais B2+", "🇪🇸 Espagnol B2-"];
