@@ -21,7 +21,7 @@ export const projetsPro: ProjetPro[] = [
   {
     nom: "Boudous et compagnie",
     description: "Boutique en ligne de vêtements pour jeunes enfants cousus main : storefront, back-office et travaux de fond dans un monorepo.",
-    technos: ["Astro", "React", "Bun", "PostgreSQL", "Better-Auth", "Turborepo"],
+    technos: ["Astro", "React", "Bun", "PostgreSQL", "graphile-worker", "Better-Auth", "Turborepo"],
     site: "https://boudous-et-cie.fr",
     image: "/projets/boudous.jpg",
   },
