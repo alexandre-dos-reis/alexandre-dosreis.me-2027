@@ -25,7 +25,7 @@ export default defineHandler(async () => {
           alt="Alexandre Dos Reis"
           width="176"
           height="176"
-          class="size-44 shrink-0 rounded-full object-cover shadow-2xl ring-4 shadow-accent/10 ring-accent/70 ring-offset-4 ring-offset-fond"
+          class="size-44 shrink-0 rounded-full object-cover object-[50%_35%] shadow-2xl ring-4 shadow-accent/10 ring-accent/70 ring-offset-4 ring-offset-fond"
         />
         <div>
           <p class="mb-3 font-semibold tracking-wider text-accent uppercase">Développeur Fullstack</p>
@@ -50,6 +50,11 @@ export default defineHandler(async () => {
           </li>
         ))}
       </ul>
+
+      <p class="mt-10 leading-7 text-discret">
+        Quand un outil ne me convient pas, j'écris le mien : mon webmail tourne sur notmuch, ce site sur un framework maison. En dehors du
+        travail, je bricole en Rust, Zig et Nix, j'entretiens un homelab sous Kubernetes et je programme le firmware de mes claviers.
+      </p>
 
       <section class="mt-24">
         <h2>En ce moment</h2>
