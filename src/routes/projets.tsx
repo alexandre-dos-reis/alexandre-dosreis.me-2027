@@ -25,7 +25,14 @@ export default defineHandler(async () => {
           {projetsPro.map((p) => (
             <li class="overflow-hidden rounded-xl bg-surface/60 ring-1 ring-white/5">
               {p.image ? (
-                <img src={p.image} alt="" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+                p.site ? (
+                  // Doublon du lien du titre : retiré du clavier et des lecteurs d'écran.
+                  <a href={p.site} tabindex="-1" aria-hidden="true" class="group/image block overflow-hidden hover:opacity-100">
+                    <img src={p.image} alt="" loading="lazy" decoding="async" class="aspect-video w-full object-cover transition duration-300 group-hover/image:scale-105" />
+                  </a>
+                ) : (
+                  <img src={p.image} alt="" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+                )
               ) : (
                 <div class="flex aspect-video items-center justify-center bg-linear-to-br from-accent/15 via-surface to-surface px-4 text-center text-3xl font-bold tracking-tight text-titre">
                   {p.site ? <a href={p.site}>{p.nom}</a> : p.nom}
