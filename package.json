@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "bun run --bun vite dev",
     "build": "bun run --bun vite build",
-    "preview": "bun .output/server/index.mjs",
+    "preview": "PORT=4173 bun .output/server/index.mjs",
     "test": "bun test"
   },
   "dependencies": {
