@@ -25,12 +25,12 @@ export default defineHandler(async () => {
           alt="Alexandre Dos Reis"
           width="176"
           height="176"
-          class="size-44 shrink-0 rounded-full object-cover shadow-2xl ring-4 shadow-yellow-400/10 ring-yellow-400/70 ring-offset-4 ring-offset-gray-800"
+          class="size-44 shrink-0 rounded-full object-cover shadow-2xl ring-4 shadow-accent/10 ring-accent/70 ring-offset-4 ring-offset-fond"
         />
         <div>
-          <p class="mb-3 font-semibold tracking-wider text-yellow-400 uppercase">Développeur Fullstack</p>
+          <p class="mb-3 font-semibold tracking-wider text-accent uppercase">Développeur Fullstack</p>
           <h1>Je construis des applications web de bout en bout.</h1>
-          <p class="text-lg leading-8 text-gray-400">
+          <p class="text-lg leading-8 text-discret">
             De la base PostgreSQL à l'interface, en TypeScript surtout. Ingénieur du son pendant sept ans, je suis devenu développeur en
             2019.
           </p>
@@ -42,7 +42,7 @@ export default defineHandler(async () => {
           <li>
             <a
               href={href}
-              class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 font-medium text-gray-100 ring-1 ring-white/10 transition hover:bg-yellow-400 hover:text-gray-900 hover:opacity-100"
+              class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 font-medium text-titre ring-1 ring-white/10 transition hover:bg-accent hover:text-surface hover:opacity-100"
             >
               <Icone />
               {label}
@@ -58,11 +58,11 @@ export default defineHandler(async () => {
             <li>
               <a
                 href={c.href}
-                class="group flex h-full flex-col rounded-xl bg-gray-900/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-yellow-400/40"
+                class="group flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-accent/40"
               >
                 <h3 class="break-words">{c.titre}</h3>
                 <p class="mb-4 flex-1 text-sm leading-6">{c.texte}</p>
-                <span class="inline-flex items-center gap-2 text-sm font-medium text-yellow-400">
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-accent">
                   {c.lien}
                   <span class="transition group-hover:translate-x-1">
                     <Fleche />

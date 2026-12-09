@@ -66,19 +66,3 @@ export const projetsOpenSource = () =>
     throw e;
   }));
 
-// Couleurs de langage de GitHub (linguist) pour les langages présents ; les autres en gris.
-export const couleurLangage: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  Zig: "#ec915c",
-  Go: "#00add8",
-  Shell: "#89e051",
-  Lua: "#000080",
-  Astro: "#ff5a03",
-  "C#": "#178600",
-  Java: "#b07219",
-  HTML: "#e34c26",
-  PHP: "#4f5d95",
-  C: "#555555",
-  MDX: "#fcb32c",
-};

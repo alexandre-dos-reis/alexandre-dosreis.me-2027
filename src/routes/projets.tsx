@@ -1,17 +1,12 @@
 import { defineHandler } from "nitro/h3";
 import { Pastille } from "@/components/Frise";
 import { Layout } from "@/components/Layout";
-import { couleurLangage, type ProjetOpenSource, projetsOpenSource, projetsPro } from "@/data/projets";
+import { type ProjetOpenSource, projetsOpenSource, projetsPro } from "@/data/projets";
 
 const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" });
 const EN_AVANT = 6;
 
-const Langage = (props: { r: ProjetOpenSource }) => (
-  <span class="inline-flex items-center gap-1.5">
-    <span class="size-2.5 rounded-full" style={`background: ${couleurLangage[props.r.language ?? ""] ?? "#6b7280"}`} />
-    {props.r.language ?? "—"}
-  </span>
-);
+const Langage = (props: { r: ProjetOpenSource }) => <span>{props.r.language ?? "—"}</span>;
 
 export default defineHandler(async () => {
   const tous = await projetsOpenSource();
@@ -22,17 +17,17 @@ export default defineHandler(async () => {
   return (
     <Layout title="Projets">
       <h1>Projets</h1>
-      <p class="mb-16 text-lg text-gray-400">Ce que je construis pour des clients, pour ma société, et pour le plaisir.</p>
+      <p class="mb-16 text-lg text-discret">Ce que je construis pour des clients, pour ma société, et pour le plaisir.</p>
 
       <section>
         <h2>Projets professionnels</h2>
         <ul class="grid gap-5 sm:grid-cols-2">
           {projetsPro.map((p) => (
-            <li class="overflow-hidden rounded-xl bg-gray-900/60 ring-1 ring-white/5">
+            <li class="overflow-hidden rounded-xl bg-surface/60 ring-1 ring-white/5">
               {p.image ? (
                 <img src={p.image} alt="" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
               ) : (
-                <div class="flex aspect-[3/1] items-center justify-center bg-linear-to-br from-yellow-400/20 via-gray-800 to-sky-400/20 px-4 text-center text-3xl font-bold tracking-tight text-gray-100">
+                <div class="flex aspect-[3/1] items-center justify-center bg-linear-to-br from-accent/15 via-surface to-surface px-4 text-center text-3xl font-bold tracking-tight text-titre">
                   {p.site ? <a href={p.site}>{p.nom}</a> : p.nom}
                 </div>
               )}
@@ -57,11 +52,11 @@ export default defineHandler(async () => {
             <li>
               <a
                 href={r.html_url}
-                class="flex h-full flex-col rounded-xl bg-gray-900/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-yellow-400/40"
+                class="flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-accent/40"
               >
                 <h3 class="break-words">{r.name}</h3>
                 <p class="mb-4 flex-1 text-sm leading-6">{r.description}</p>
-                <p class="flex gap-4 text-xs text-gray-400">
+                <p class="flex gap-4 text-xs text-discret">
                   <Langage r={r} />
                   <time datetime={r.pushed_at}>{date.format(new Date(r.pushed_at))}</time>
                 </p>
@@ -70,15 +65,15 @@ export default defineHandler(async () => {
           ))}
         </ul>
 
-        <ul class="mt-8 divide-y divide-white/5 rounded-xl bg-gray-900/40 ring-1 ring-white/5">
+        <ul class="mt-8 divide-y divide-white/5 rounded-xl bg-surface/40 ring-1 ring-white/5">
           {autres.map((r) => (
             <li>
               <a href={r.html_url} class="flex items-baseline gap-4 px-5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
-                <span class="min-w-0 flex-1 truncate font-medium text-gray-200">{r.name}</span>
-                <span class="hidden w-28 text-xs text-gray-400 sm:inline">
+                <span class="min-w-0 flex-1 truncate font-medium text-titre">{r.name}</span>
+                <span class="hidden w-28 text-xs text-discret sm:inline">
                   <Langage r={r} />
                 </span>
-                <time class="w-24 text-right text-xs text-gray-500 tabular-nums" datetime={r.pushed_at}>
+                <time class="w-24 text-right text-xs text-discret tabular-nums" datetime={r.pushed_at}>
                   {date.format(new Date(r.pushed_at))}
                 </time>
               </a>

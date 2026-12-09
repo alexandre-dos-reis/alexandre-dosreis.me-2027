@@ -19,7 +19,7 @@ export function Layout(props: { title?: string; children?: Node }) {
         />
       </head>
       <body class="flex min-h-screen flex-col">
-        <header class="sticky top-0 z-50 w-full bg-gray-800/90 p-4 backdrop-blur-md">
+        <header class="sticky top-0 z-50 w-full bg-fond/90 p-4 backdrop-blur-md">
           <div class="font-hand mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-between">
             <a class="text-3xl font-semibold" href="/">
               Alexandre&nbsp;Dos&nbsp;Reis
@@ -36,7 +36,7 @@ export function Layout(props: { title?: string; children?: Node }) {
           </div>
         </header>
         <main class="mx-auto mt-16 w-full max-w-3xl flex-1 px-8">{props.children}</main>
-        <footer class="mt-16 py-8 text-center text-gray-500">
+        <footer class="mt-16 py-8 text-center text-discret">
           <p>
             <a href="https://github.com/alexandre-dos-reis/alexandre-dosreis.me-2027">Code source</a> | © 2026
           </p>

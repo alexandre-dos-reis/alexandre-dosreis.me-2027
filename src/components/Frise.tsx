@@ -1,14 +1,15 @@
 import { type Etape, formatMois } from "@/data/parcours";
 
 export const Pastille = (props: { children?: string }) => (
-  <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-gray-200 ring-1 ring-white/10">
+  <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-titre ring-1 ring-white/10">
     {props.children}
   </span>
 );
 
-const couleurs = {
-  Expérience: { texte: "text-yellow-400", fond: "bg-yellow-400", bord: "border-yellow-400/70", carte: "from-slate-700/80 to-slate-900" },
-  Formation: { texte: "text-sky-400", fond: "bg-sky-400", bord: "border-sky-400/70", carte: "from-sky-950 to-slate-900" },
+// Une seule couleur d'accent : pleine pour une Expérience, en contour pour une Formation.
+const styles = {
+  Expérience: { type: "text-accent", annee: "bg-accent text-fond", bord: "border-accent/70" },
+  Formation: { type: "text-titre", annee: "bg-fond text-accent border border-accent", bord: "border-trait" },
 };
 
 /**
@@ -18,23 +19,23 @@ const couleurs = {
  */
 export function Frise(props: { etapes: Etape[] }) {
   return (
-    <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-yellow-400/60 before:via-gray-600 before:to-sky-400/60 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
+    <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-trait/0 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
       {props.etapes.map((e, i) => {
-        const c = couleurs[e.type];
+        const c = styles[e.type];
         return (
           <li
             style={`--r: ${i + 1}`}
             class="group relative pl-16 md:[grid-row:var(--r)/span_2] md:odd:col-start-1 md:odd:pr-14 md:odd:pl-0 md:even:col-start-2 md:even:pl-14"
           >
             {/* La branche, puis l'année de début posée sur le tronc. */}
-            <span class="absolute top-6 left-7 h-0.5 w-9 bg-gray-600 md:w-14 md:group-odd:right-0 md:group-odd:left-auto md:group-even:left-0" />
+            <span class="absolute top-6 left-7 h-0.5 w-9 bg-trait md:w-14 md:group-odd:right-0 md:group-odd:left-auto md:group-even:left-0" />
             <span
-              class={`absolute top-6 left-7 -translate-1/2 rounded-full px-2 py-0.5 text-xs font-bold text-gray-900 tabular-nums ring-4 ring-gray-800 md:group-odd:right-0 md:group-odd:left-auto md:group-odd:translate-x-1/2 md:group-even:left-0 ${c.fond}`}
+              class={`absolute top-6 left-7 -translate-1/2 rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ring-4 ring-fond md:group-odd:right-0 md:group-odd:left-auto md:group-odd:translate-x-1/2 md:group-even:left-0 ${c.annee}`}
             >
               {e.debut.slice(0, 4)}
             </span>
             <article
-              class={`group/carte relative overflow-hidden rounded-xl border-t-2 bg-linear-to-br p-5 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 ${c.bord} ${c.carte}`}
+              class={`group/carte relative overflow-hidden rounded-xl border-t-2 bg-surface/60 p-5 ring-1 ring-white/5 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 ${c.bord}`}
             >
               {e.photo && (
                 <img
@@ -46,19 +47,19 @@ export function Frise(props: { etapes: Etape[] }) {
                 />
               )}
               <div class="relative">
-                <p class={`mb-2 text-xs font-semibold tracking-wider uppercase ${c.texte}`}>
-                  {e.type} <span class="font-normal text-gray-400 normal-case">· {formatMois(e.debut)} – {formatMois(e.fin)}</span>
+                <p class={`mb-2 text-xs font-semibold tracking-wider uppercase ${c.type}`}>
+                  {e.type} <span class="font-normal text-discret normal-case">· {formatMois(e.debut)} – {formatMois(e.fin)}</span>
                 </p>
                 <h3 class="mb-1 leading-snug">{e.titre}</h3>
-                <p class="mb-3 text-sm text-gray-400">
+                <p class="mb-3 text-sm text-discret">
                   {e.lieux.map((l, i) => [
                     i > 0 && " · ",
                     l.href ? (
-                      <a class="font-medium text-gray-200 underline decoration-gray-500 underline-offset-4" href={l.href}>
+                      <a class="font-medium text-titre underline decoration-discret underline-offset-4" href={l.href}>
                         {l.label}
                       </a>
                     ) : (
-                      <span class="font-medium text-gray-200">{l.label}</span>
+                      <span class="font-medium text-titre">{l.label}</span>
                     ),
                   ])}
                   {" — "}
@@ -66,7 +67,7 @@ export function Frise(props: { etapes: Etape[] }) {
                 </p>
                 {e.description && <p class="mb-2 text-sm leading-6">{e.description}</p>}
                 {e.details && (
-                  <ul class="mb-2 list-disc space-y-1 pl-5 text-sm text-gray-400 marker:text-gray-600">
+                  <ul class="mb-2 list-disc space-y-1 pl-5 text-sm text-discret marker:text-trait">
                     {e.details.map((d) => (
                       <li>{d}</li>
                     ))}

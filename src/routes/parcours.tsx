@@ -6,10 +6,10 @@ import { etapes, langues, technos } from "@/data/parcours";
 export default defineHandler(() => (
   <Layout title="Parcours">
     <h1>Parcours</h1>
-    <p class="mb-6 text-lg text-gray-400">D'ingénieur du son à développeur et fondateur : une branche par étape, la plus récente en haut.</p>
+    <p class="mb-6 text-lg text-discret">D'ingénieur du son à développeur et fondateur : une branche par étape, la plus récente en haut.</p>
     <p class="mb-14 flex gap-5 text-sm">
-      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-yellow-400" /> Expérience</span>
-      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-sky-400" /> Formation</span>
+      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-accent" /> Expérience</span>
+      <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full ring-1 ring-accent ring-inset" /> Formation</span>
     </p>
     <Frise etapes={etapes} />
 
@@ -17,8 +17,8 @@ export default defineHandler(() => (
       <h2>Technos</h2>
       <dl class="grid gap-5 sm:grid-cols-2">
         {technos.map((t) => (
-          <div class="rounded-xl bg-gray-900/60 p-5 ring-1 ring-white/5">
-            <dt class="mb-3 font-semibold text-gray-100">{t.famille}</dt>
+          <div class="rounded-xl bg-surface/60 p-5 ring-1 ring-white/5">
+            <dt class="mb-3 font-semibold text-titre">{t.famille}</dt>
             <dd class="flex flex-wrap gap-1.5">
               {t.items.map((i) => (
                 <Pastille>{i}</Pastille>
