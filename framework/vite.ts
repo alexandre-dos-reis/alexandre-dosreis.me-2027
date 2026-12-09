@@ -63,7 +63,13 @@ export function webComponents(): { vite: Plugin; nitro: NitroModule } {
       },
       configureServer(server) {
         const regenerate = (file: string) => {
-          if (file.startsWith(DIR)) tags = generate();
+          if (!file.startsWith(DIR)) return;
+          tags = generate();
+          // The tag → URL map is cached by Vite: without this, a web component added while dev runs is never loaded.
+          const client = server.environments.client;
+          const map = client.moduleGraph.getModuleById("\0" + MAP_ID);
+          if (map) client.moduleGraph.invalidateModule(map);
+          client.hot.send({ type: "full-reload" });
         };
         server.watcher.on("add", regenerate).on("unlink", regenerate);
       },

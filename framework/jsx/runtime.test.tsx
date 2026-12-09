@@ -69,6 +69,21 @@ describe("signals", () => {
     el.querySelector("button")!.click();
     expect(el.textContent).toBe("2");
   });
+
+  test("<svg> and its children are created in the SVG namespace, not the HTML ones around", () => {
+    const el = document.createElement("div");
+    mount(el, () => (
+      <a>
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12h14" />
+        </svg>
+      </a>
+    ), {});
+    const svg = "http://www.w3.org/2000/svg";
+    expect(el.querySelector("a")!.namespaceURI).toBe("http://www.w3.org/1999/xhtml");
+    expect(el.querySelector("svg")!.namespaceURI).toBe(svg);
+    expect(el.querySelector("path")!.namespaceURI).toBe(svg);
+  });
 });
 
 describe("server rendering", () => {

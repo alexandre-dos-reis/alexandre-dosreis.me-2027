@@ -46,24 +46,31 @@ export function renderWebComponent(tag: string, C: Component, props: Record<stri
   return `<${tag}${propsToAttributes(props)}>${toHTML(C(own))}</${tag}>`;
 }
 
-let headTags = "";
+// Kept on globalThis: framework/nitro.ts sets it once at startup, and in dev this module can be re-run afterwards.
+const HEAD_TAGS = Symbol.for("framework.headTags");
+const store = globalThis as { [HEAD_TAGS]?: string };
 /** HTML appended to the <head> of every page (the client CSS/JS: set by framework/nitro.ts). */
 export const setHeadTags = (html: string) => {
-  headTags = html;
+  store[HEAD_TAGS] = html;
 };
-const withHeadTags = (page: string) =>
-  page.includes("</head>") ? page.replace("</head>", headTags + "</head>") : page.replace(/^<html[^>]*>/, (m) => `${m}<head>${headTags}</head>`);
+const withHeadTags = (page: string) => {
+  const headTags = store[HEAD_TAGS] ?? "";
+  return page.includes("</head>") ? page.replace("</head>", headTags + "</head>") : page.replace(/^<html[^>]*>/, (m) => `${m}<head>${headTags}</head>`);
+};
 
 // A route can return JSX directly (`defineHandler(() => <Layout>…</Layout>)`): h3 sends any object
 // marked with this symbol as a response, using its `body` and `headers`.
+// configurable: in dev, Vite re-runs this module (e.g. when generated.ts changes) but not runtime.ts, so El is the same.
 Object.defineProperties(El.prototype, {
-  [Symbol.for("h3.HTTPResponse")]: { value: true },
+  [Symbol.for("h3.HTTPResponse")]: { value: true, configurable: true },
   body: {
+    configurable: true,
     get(this: El) {
       return this.tag === "html" ? "<!doctype html>" + withHeadTags(toHTML(this)) : toHTML(this);
     },
   },
   headers: {
+    configurable: true,
     get: () => new Headers({ "content-type": "text/html; charset=utf-8" }),
   },
 });

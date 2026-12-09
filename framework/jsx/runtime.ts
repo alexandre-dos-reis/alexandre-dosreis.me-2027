@@ -156,18 +156,22 @@ function dynamicNode(value: Reactive<unknown> | (() => unknown)): DocumentFragme
   return fragment;
 }
 
-export function toDOM(node: Node): globalThis.Node {
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** `svg`: inside an <svg>, elements are created in the SVG namespace (otherwise the browser doesn't draw them). */
+export function toDOM(node: Node, svg = false): globalThis.Node {
   if (node == null || typeof node === "boolean") return document.createTextNode("");
   if (Array.isArray(node)) {
     const fragment = document.createDocumentFragment();
-    for (const child of node) fragment.append(toDOM(child));
+    for (const child of node) fragment.append(toDOM(child, svg));
     return fragment;
   }
   if (isDynamic(node)) return dynamicNode(node);
   if (typeof node !== "object") return document.createTextNode(String(node));
-  const el = document.createElement(node.tag);
+  svg ||= node.tag === "svg";
+  const el = svg ? (document.createElementNS(SVG_NS, node.tag) as unknown as HTMLElement) : document.createElement(node.tag);
   for (const [key, value] of Object.entries(node.props)) {
-    if (key === "children") el.append(toDOM(value));
+    if (key === "children") el.append(toDOM(value, svg));
     else if (key.startsWith("on") && typeof value === "function") el.addEventListener(key.slice(2).toLowerCase(), value);
     else bind(value, (v) => setAttribute(el, key, v));
   }
