@@ -1,10 +1,12 @@
 import { defineHandler } from "nitro/h3";
-import { Fleche, GitHub, LinkedIn, Mail } from "@/components/Icones";
+import { Fleche, GitHub, LinkedIn } from "@/components/Icones";
 import { Layout } from "@/components/Layout";
 import { projetsOpenSource } from "@/data/projets";
 
+const lienContact =
+  "inline-flex items-center gap-2 rounded-full bg-voile/5 px-4 py-2 font-medium text-titre ring-1 ring-voile/10 transition hover:bg-accent hover:text-surface hover:opacity-100";
+
 const contacts = [
-  { href: "mailto:ajm.dosreis.daponte@gmail.com", label: "E-mail", Icone: Mail },
   { href: "https://github.com/alexandre-dos-reis", label: "GitHub", Icone: GitHub },
   { href: "https://www.linkedin.com/in/a-dos-reis", label: "LinkedIn", Icone: LinkedIn },
 ];
@@ -25,11 +27,13 @@ export default defineHandler(async () => {
           alt="Alexandre Dos Reis"
           width="176"
           height="176"
-          class="size-44 shrink-0 rounded-full object-cover object-[50%_35%] shadow-2xl ring-4 shadow-accent/10 ring-accent/70 ring-offset-4 ring-offset-fond"
+          class="size-44 shrink-0 rounded-full object-cover shadow-2xl ring-1 shadow-accent/10 ring-accent/70 ring-offset-1 ring-offset-fond"
         />
         <div>
           <p class="mb-3 font-semibold tracking-wider text-accent uppercase">Développeur Fullstack</p>
-          <h1>Je construis des applications web de bout en bout.</h1>
+          <h1>
+            Je construis des applications web <span class="text-accent">de bout en bout</span>.
+          </h1>
           <p class="text-lg leading-8 text-discret">
             De la base PostgreSQL à l'interface, en TypeScript surtout. Ingénieur du son pendant sept ans, je suis devenu développeur en
             2019.
@@ -38,12 +42,12 @@ export default defineHandler(async () => {
       </section>
 
       <ul class="mt-10 flex flex-wrap justify-center gap-3 md:justify-start">
+        <li>
+          <lien-mail lienClass={lienContact} />
+        </li>
         {contacts.map(({ href, label, Icone }) => (
           <li>
-            <a
-              href={href}
-              class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 font-medium text-titre ring-1 ring-white/10 transition hover:bg-accent hover:text-surface hover:opacity-100"
-            >
+            <a href={href} class={lienContact}>
               <Icone />
               {label}
             </a>
@@ -63,9 +67,9 @@ export default defineHandler(async () => {
             <li>
               <a
                 href={c.href}
-                class="group flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-accent/40"
+                class="group flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-voile/5 transition hover:opacity-100 hover:ring-accent/40"
               >
-                <h3 class="break-words">{c.titre}</h3>
+                <h3 class="wrap-break-word">{c.titre}</h3>
                 <p class="mb-4 flex-1 text-sm leading-6">{c.texte}</p>
                 <span class="inline-flex items-center gap-2 text-sm font-medium text-accent">
                   {c.lien}
