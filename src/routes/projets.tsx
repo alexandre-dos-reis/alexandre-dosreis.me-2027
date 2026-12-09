@@ -27,7 +27,7 @@ export default defineHandler(async () => {
               {p.image ? (
                 <img src={p.image} alt="" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
               ) : (
-                <div class="flex aspect-[3/1] items-center justify-center bg-linear-to-br from-accent/15 via-surface to-surface px-4 text-center text-3xl font-bold tracking-tight text-titre">
+                <div class="flex aspect-video items-center justify-center bg-linear-to-br from-accent/15 via-surface to-surface px-4 text-center text-3xl font-bold tracking-tight text-titre">
                   {p.site ? <a href={p.site}>{p.nom}</a> : p.nom}
                 </div>
               )}

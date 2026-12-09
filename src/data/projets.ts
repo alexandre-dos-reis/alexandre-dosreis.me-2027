@@ -5,7 +5,7 @@ export type ProjetPro = {
   description: string;
   technos: string[];
   site?: string;
-  /** Capture d'écran dans public/ ; absente : bandeau au nom du projet. */
+  /** Capture d'écran 1280×720 dans public/projets/ ; absente : bandeau au nom du projet. */
   image?: string;
 };
 
@@ -20,6 +20,8 @@ export const projetsPro: ProjetPro[] = [
     nom: "Boudous et compagnie",
     description: "Boutique en ligne de vêtements pour jeunes enfants cousus main : storefront, back-office et travaux de fond dans un monorepo.",
     technos: ["Astro", "React", "Bun", "PostgreSQL", "Better-Auth", "Turborepo"],
+    site: "https://boudous-et-cie.fr",
+    image: "/projets/boudous.jpg",
   },
   {
     nom: "Le Goff & Gille",
@@ -30,6 +32,8 @@ export const projetsPro: ProjetPro[] = [
     nom: "Reconature",
     description: "Application d'identification des végétaux pour les apprenants du Lycée Nature.",
     technos: ["React", "Elysia", "PostgreSQL", "PostgREST", "Docker"],
+    site: "https://reconature.fr",
+    image: "/projets/reconature.jpg",
   },
 ];
 
