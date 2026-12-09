@@ -30,7 +30,7 @@ export function Frise(props: { etapes: Etape[] }) {
           À suivre…
         </span>
       </div>
-      <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-formation/60 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
+      <ol class="relative space-y-8 before:absolute before:top-0 before:-bottom-16 before:left-7 before:mask-b-from-80% before:mask-b-to-100% before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-formation/60 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
         {props.etapes.map((e, i) => {
           const c = styles[e.type];
           return (
