@@ -23,7 +23,7 @@ const choix: { titre: string; texte: string; adr?: string }[] = [
   {
     titre: "Une navigation sans rechargement, sans framework",
     texte:
-      "Un petit routeur basé sur la Navigation API récupère la page suivante, déjà prérendue, et remplace seulement le contenu principal. Sans cette API, le site fonctionne comme un site classique.",
+      "Un petit routeur basé sur la Navigation API récupère la page suivante, déjà prérendue, et remplace seulement le contenu principal, avec une transition animée (View Transition API). Sans ces API, le site fonctionne comme un site classique.",
     adr: "docs/adr/0002-routeur-navigation-api-main.md",
   },
   {

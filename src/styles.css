@@ -65,3 +65,37 @@
     @apply hover:opacity-60;
   }
 }
+
+/* Transition entre les pages : le contenu principal (<main>) s'efface puis le nouveau monte légèrement ;
+ * le header et le footer ne bougent pas. Navigation API : framework/client.ts ; rechargements complets : @view-transition. */
+@view-transition {
+  navigation: auto;
+}
+main {
+  view-transition-name: page;
+}
+::view-transition-old(page) {
+  animation: 150ms ease-in both sortie;
+}
+::view-transition-new(page) {
+  animation: 300ms ease-out 50ms both entree;
+}
+@keyframes sortie {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

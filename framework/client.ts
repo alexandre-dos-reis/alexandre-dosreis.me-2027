@@ -17,12 +17,20 @@ if ("navigation" in window) {
     if (!event.canIntercept || event.hashChange || event.downloadRequest || event.formData || url.origin !== location.origin) return;
 
     event.intercept({
+      // Scroll inside the swap, so the view transition captures the new page already scrolled.
+      scroll: "manual",
       async handler() {
         const res = await fetch(url, { signal: event.signal });
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
         const main = doc.querySelector("main")!;
-        document.querySelector("main")!.replaceWith(main);
-        document.title = doc.title;
+        const swap = () => {
+          document.querySelector("main")!.replaceWith(main);
+          document.title = doc.title;
+          event.scroll();
+        };
+        // Animated by the ::view-transition rules of src/styles.css; plain swap without the View Transition API.
+        if (document.startViewTransition) await document.startViewTransition(swap).updateCallbackDone;
+        else swap();
         loadWebComponents(main);
       },
     });
