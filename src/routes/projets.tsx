@@ -4,15 +4,11 @@ import { Layout } from "@/components/Layout";
 import { type ProjetOpenSource, projetsOpenSource, projetsPro } from "@/data/projets";
 
 const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" });
-const EN_AVANT = 6;
 
 const Langage = (props: { r: ProjetOpenSource }) => <span>{props.r.language ?? "—"}</span>;
 
 export default defineHandler(async () => {
-  const tous = await projetsOpenSource();
-  // Les plus récents qui ont une description en grandes cartes, tous les autres en liste compacte.
-  const enAvant = tous.filter((r) => r.description).slice(0, EN_AVANT);
-  const autres = tous.filter((r) => !enAvant.includes(r));
+  const depots = await projetsOpenSource();
 
   return (
     <Layout title="Projets">
@@ -23,7 +19,7 @@ export default defineHandler(async () => {
         <h2>Projets professionnels</h2>
         <ul class="grid gap-5 sm:grid-cols-2">
           {projetsPro.map((p) => (
-            <li class="overflow-hidden rounded-xl bg-surface/60 ring-1 ring-white/5">
+            <li class="overflow-hidden rounded-xl bg-surface/60 ring-1 ring-voile/5">
               {p.image ? (
                 p.site ? (
                   // Doublon du lien du titre : retiré du clavier et des lecteurs d'écran.
@@ -55,11 +51,11 @@ export default defineHandler(async () => {
       <section class="mt-20">
         <h2>Projets open source</h2>
         <ul class="grid gap-5 sm:grid-cols-2">
-          {enAvant.map((r) => (
+          {depots.map((r) => (
             <li>
               <a
                 href={r.html_url}
-                class="flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-white/5 transition hover:opacity-100 hover:ring-accent/40"
+                class="flex h-full flex-col rounded-xl bg-surface/60 p-5 ring-1 ring-voile/5 transition hover:opacity-100 hover:ring-accent/40"
               >
                 <h3 class="break-words">{r.name}</h3>
                 <p class="mb-4 flex-1 text-sm leading-6">{r.description}</p>
@@ -72,21 +68,6 @@ export default defineHandler(async () => {
           ))}
         </ul>
 
-        <ul class="mt-8 divide-y divide-white/5 rounded-xl bg-surface/40 ring-1 ring-white/5">
-          {autres.map((r) => (
-            <li>
-              <a href={r.html_url} class="flex items-baseline gap-4 px-5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
-                <span class="min-w-0 flex-1 truncate font-medium text-titre">{r.name}</span>
-                <span class="hidden w-28 text-xs text-discret sm:inline">
-                  <Langage r={r} />
-                </span>
-                <time class="w-24 text-right text-xs text-discret tabular-nums" datetime={r.pushed_at}>
-                  {date.format(new Date(r.pushed_at))}
-                </time>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
     </Layout>
   );

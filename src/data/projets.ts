@@ -1,4 +1,4 @@
-// Projets : les professionnels (dépôts privés, décrits à la main) et les open source (dépôts publics, lus sur GitHub).
+// Projets : les professionnels (dépôts privés, décrits à la main) et les open source (dépôts publics choisis, lus sur GitHub).
 
 export type ProjetPro = {
   nom: string;
@@ -12,7 +12,7 @@ export type ProjetPro = {
 // Dans l'ordre d'affichage.
 export const projetsPro: ProjetPro[] = [
   {
-    nom: "everywhere-jobs",
+    nom: "Everywhere Jobs",
     description: "Plateforme qui met en relation recruteurs et candidats : le cœur de la société que je crée.",
     technos: ["TypeScript", "PostgreSQL", "Docker"],
     site: "https://front-jobs.tight-sun-128e.workers.dev/fr", // shortcut: URL de préproduction, à remplacer par le domaine final
@@ -47,15 +47,13 @@ export type ProjetOpenSource = {
   language: string | null;
   html_url: string;
   pushed_at: string;
-  fork: boolean;
-  archived: boolean;
 };
 
 const API = "https://api.github.com";
-/** Seuil sous lequel un dépôt est un essai (tuto, TP, test) et n'est pas montré. */
-export const COMMITS_MIN = 20;
+/** Dépôts publics montrés sur la page Projets, choisis à la main. */
+export const DEPOTS = ["wt", "tspg", "nix", "dr-cluster", "delest"];
 
-// Sans token : 60 requêtes par heure, trop peu pour compter les commits. Avec un token : 5000.
+// Sans token : 60 requêtes par heure par IP (vite atteint en dev). Avec un token : 5000.
 // GITHUB_TOKEN (CI), sinon le token de la CLI gh si elle est installée et connectée (en local).
 function token(): string | undefined {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
@@ -72,42 +70,24 @@ if (t) headers.authorization = `Bearer ${t}`;
 
 async function github(path: string): Promise<Response> {
   const res = await fetch(API + path, { headers });
-  // 409 : dépôt vide, sans commit.
-  if (!res.ok && res.status !== 409) {
+  if (!res.ok) {
     const conseil = res.status === 403 || res.status === 429 ? " (limite atteinte : se connecter avec `gh auth login` ou définir GITHUB_TOKEN)" : "";
     throw new Error(`GitHub a répondu ${res.status} pour ${path}${conseil} : ${await res.text()}`);
   }
   return res;
 }
 
-/** Nombre de commits de la branche par défaut : avec une page d'1 commit, le numéro de la dernière page. */
-export function compterCommits(link: string | null, nbSurLaPage: number): number {
-  return Number(link?.match(/[?&]page=(\d+)>; rel="last"/)?.[1] ?? nbSurLaPage);
-}
-
-/** Dépôts publics sans forks ni archivés, avec au moins COMMITS_MIN commits, du plus récemment actif au plus ancien. Échoue si GitHub ne répond pas. */
+/** Les DEPOTS, du plus récemment actif au plus ancien. Échoue si GitHub ne répond pas. */
 export async function fetchProjetsOpenSource(): Promise<ProjetOpenSource[]> {
-  const repos: ProjetOpenSource[] = [];
-  for (let page = 1; ; page++) {
-    const batch: ProjetOpenSource[] = await (await github(`/users/alexandre-dos-reis/repos?type=owner&sort=pushed&per_page=100&page=${page}`)).json();
-    repos.push(...batch);
-    if (batch.length < 100) break;
-  }
-  const candidats = repos.filter((r) => !r.fork && !r.archived);
-  const commits = await Promise.all(
-    candidats.map(async (r) => {
-      const res = await github(`/repos/alexandre-dos-reis/${r.name}/commits?per_page=1`);
-      return res.status === 409 ? 0 : compterCommits(res.headers.get("link"), (await res.json()).length);
-    }),
-  );
-  return candidats.filter((_, i) => commits[i]! >= COMMITS_MIN);
+  const repos: ProjetOpenSource[] = await Promise.all(DEPOTS.map(async (nom) => (await github(`/repos/alexandre-dos-reis/${nom}`)).json()));
+  return repos.sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
 }
 
 // Une seule série d'appels par processus (rechargements en dev).
 let cache: Promise<ProjetOpenSource[]> | undefined;
 export const projetsOpenSource = () =>
-  (cache ??= fetchProjetsOpenSource().catch((e) => {
-    cache = undefined;
-    throw e;
-  }));
+(cache ??= fetchProjetsOpenSource().catch((e) => {
+  cache = undefined;
+  throw e;
+}));
 
