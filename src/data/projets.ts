@@ -25,8 +25,10 @@ export const projetsPro: ProjetPro[] = [
   },
   {
     nom: "Le Goff & Gille",
-    description: "Site vitrine et back-office, avec la migration du CMS de Directus vers Payload.",
+    description: "Site vitrine et back-office d'un concessionnaire de matériel agricole, avec la migration du CMS de Directus vers Payload.",
     technos: ["Next.js", "Payload", "Directus", "PostgreSQL", "Docker"],
+    site: "https://gille-agri.fr",
+    image: "/projets/legoff-et-gille.jpg",
   },
   {
     nom: "Reconature",
