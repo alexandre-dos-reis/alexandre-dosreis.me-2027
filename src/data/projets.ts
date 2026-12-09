@@ -47,15 +47,26 @@ const API = "https://api.github.com";
 /** Seuil sous lequel un dépôt est un essai (tuto, TP, test) et n'est pas montré. */
 export const COMMITS_MIN = 20;
 
-// Sans token : 60 requêtes par heure, trop peu pour compter les commits. Avec GITHUB_TOKEN : 5000.
+// Sans token : 60 requêtes par heure, trop peu pour compter les commits. Avec un token : 5000.
+// GITHUB_TOKEN (CI), sinon le token de la CLI gh si elle est installée et connectée (en local).
+function token(): string | undefined {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    const gh = Bun.spawnSync(["gh", "auth", "token"]);
+    return gh.success ? gh.stdout.toString().trim() || undefined : undefined;
+  } catch {
+    return undefined; // gh absent
+  }
+}
 const headers: Record<string, string> = { accept: "application/vnd.github+json" };
-if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const t = token();
+if (t) headers.authorization = `Bearer ${t}`;
 
 async function github(path: string): Promise<Response> {
   const res = await fetch(API + path, { headers });
   // 409 : dépôt vide, sans commit.
   if (!res.ok && res.status !== 409) {
-    const conseil = res.status === 403 || res.status === 429 ? " (limite atteinte : définir GITHUB_TOKEN, ex. GITHUB_TOKEN=$(gh auth token))" : "";
+    const conseil = res.status === 403 || res.status === 429 ? " (limite atteinte : se connecter avec `gh auth login` ou définir GITHUB_TOKEN)" : "";
     throw new Error(`GitHub a répondu ${res.status} pour ${path}${conseil} : ${await res.text()}`);
   }
   return res;

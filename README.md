@@ -7,7 +7,7 @@ mise install       # bun épinglé
 bun install
 bun run dev        # http://localhost:3000
 bun run build      # prérendu dans .output/public
-GITHUB_TOKEN=$(gh auth token) bun run build   # au-delà de 60 appels/h, l'API GitHub exige un token (commits des Projets)
+# Projets : le build lit GITHUB_TOKEN, sinon le token de `gh` (gh auth login) ; sans token, 60 appels GitHub/h
 bun run preview
 bun test           # runtime JSX (framework/jsx)
 bunx tsc --noEmit
