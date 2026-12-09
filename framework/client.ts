@@ -1,7 +1,5 @@
 import webComponents from "virtual:web-components";
 
-console.log("Hello depuis le client 👋");
-
 /** Loads the web components used in `root`, only those present: each chunk defines its tag. */
 function loadWebComponents(root: ParentNode) {
   for (const [tag, url] of Object.entries(webComponents)) {

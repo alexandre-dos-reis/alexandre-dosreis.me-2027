@@ -14,7 +14,7 @@ bunx tsc --noEmit
 
 ```
 src/                    # le site
-├── routes/             # une page = une URL (index.tsx → /, about.tsx → /about)
+├── routes/             # une page = une URL (index.tsx → /, parcours.tsx → /parcours)
 ├── components/         # composants serveur (Layout…) : HTML seulement
 ├── web-components/     # web components interactifs : x-counter.tsx → <x-counter>
 └── styles.css          # Tailwind
@@ -32,7 +32,7 @@ Alias (`tsconfig.json` → `paths`) : `@jsx`, `@jsx/server`, `@/…` = `src/…`
 ## Écrire une page
 
 ```tsx
-// src/routes/about.tsx → /about
+// src/routes/exemple.tsx → /exemple
 import { defineHandler } from "nitro/h3";
 import { Layout } from "@/components/Layout.tsx";
 

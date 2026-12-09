@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     wc.vite,
     // Pages are Nitro routes in src/routes (one file = one URL).
-    nitro({ serverDir: "src", modules: [wc.nitro], prerender: { crawlLinks: true } }),
+    nitro({ serverDir: "src", modules: [wc.nitro], prerender: { crawlLinks: true, failOnError: true } }),
   ],
   // Import aliases come from tsconfig.json `paths` (@jsx, @/…).
   resolve: { tsconfigPaths: true },

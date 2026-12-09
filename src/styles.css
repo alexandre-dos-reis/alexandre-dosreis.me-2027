@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+/* Style repris de l'ancien alexandre-dosreis.me : sombre uniquement. */
+
+@font-face {
+  font-family: "dancing";
+  /* Sous-ensemble de Dancing Script (OFL), seulement les lettres du nom et de la navigation :
+   * pyftsubset DancingScript[wght].ttf --text="Alexandre Dos ReisAccueilParcoursProjets·" --flavor=woff --output-file=public/fonts/dancing.woff */
+  src: url("/fonts/dancing.woff") format("woff");
+  font-display: swap;
+}
+
+@theme {
+  --font-hand: "dancing", cursive;
+}
+
+@layer base {
+  html {
+    @apply bg-gray-800 font-sans tracking-wide text-gray-300 antialiased;
+  }
+  body {
+    @apply overflow-y-scroll;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply mb-3 font-semibold text-gray-200;
+  }
+  h1 {
+    @apply text-5xl;
+  }
+  h2 {
+    @apply text-3xl;
+  }
+  h3 {
+    @apply text-xl;
+  }
+  p a {
+    @apply text-yellow-400;
+  }
+  a {
+    @apply hover:opacity-60;
+  }
+}
