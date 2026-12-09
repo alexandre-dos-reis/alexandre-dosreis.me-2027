@@ -24,14 +24,14 @@ const styles = {
 export function Frise(props: { etapes: Etape[] }) {
   return (
     <>
-      {/* Le haut du tronc : une bulle « Maintenant », hors de la liste pour ne pas décaler le odd/even des étapes. Mobile : son point est posé sur le tronc (left-3 + px-3 + demi-point = left-7). */}
+      {/* Le haut du tronc : une bulle « À suivre… », hors de la liste pour ne pas décaler le odd/even des étapes. Mobile : son point est posé sur le tronc (left-3 + px-3 + demi-point = left-7). */}
       <div class="relative h-16 before:absolute before:inset-y-0 before:top-4 before:left-7 before:w-0.5 before:bg-accent/70 md:before:left-1/2 md:before:-translate-x-1/2">
         <span class="absolute top-0 left-3 inline-flex items-center md:-translate-x-1/2 gap-2 rounded-full bg-fond px-3 py-1 text-xs font-semibold tracking-wider whitespace-nowrap text-accent uppercase ring-1 ring-accent/70 md:left-1/2">
           <span class="relative flex size-2">
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
             <span class="relative inline-flex size-2 rounded-full bg-accent" />
           </span>
-          Maintenant
+          À suivre…
         </span>
       </div>
       <ol class="relative space-y-8 before:absolute before:inset-y-0 before:left-7 before:w-0.5 before:bg-linear-to-b before:from-accent/70 before:via-trait before:to-formation/60 md:grid md:grid-cols-2 md:space-y-0 md:gap-y-6 md:before:left-1/2 md:before:-translate-x-1/2">
