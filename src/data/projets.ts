@@ -15,6 +15,8 @@ export const projetsPro: ProjetPro[] = [
     nom: "everywhere-app",
     description: "Plateforme qui met en relation recruteurs et candidats : le cœur de la société que je crée.",
     technos: ["TypeScript", "PostgreSQL", "Docker"],
+    site: "https://front-jobs.tight-sun-128e.workers.dev/fr", // shortcut: URL de préproduction, à remplacer par le domaine final
+    image: "/projets/everywhere-app.jpg",
   },
   {
     nom: "Boudous et compagnie",
